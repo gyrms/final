@@ -28,15 +28,15 @@ export function MoodSelector({ selected, onChange }: MoodSelectorProps) {
             key={mood.id}
             onClick={() => onChange(mood.id)}
             className={cn(
-              "p-4 rounded-lg border-2 transition-all hover-elevate active-elevate-2",
+              "p-4 rounded-3xl transition-all hover-elevate active-elevate-2",
               selected === mood.id
-                ? "border-primary bg-primary/10"
-                : "border-border bg-card"
+                ? "bg-primary text-primary-foreground"
+                : "bg-card border border-border"
             )}
             data-testid={`button-mood-${mood.id}`}
           >
             <div className="text-4xl mb-2">{mood.emoji}</div>
-            <div className="text-sm font-medium text-foreground">{mood.label}</div>
+            <div className="text-sm font-medium">{mood.label}</div>
           </button>
         ))}
       </div>
