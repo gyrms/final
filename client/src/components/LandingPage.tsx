@@ -1,8 +1,16 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Sparkles, Navigation, Heart } from "lucide-react";
+import { MapPin, Sparkles, Navigation, Heart, Menu, Home, PlayCircle, Calendar } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { Moon, Sun } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 interface LandingPageProps {
   onStart: () => void;
@@ -12,6 +20,12 @@ interface LandingPageProps {
 
 export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPageProps) {
   const { theme, toggleTheme } = useTheme();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleMenuItemClick = (action: () => void) => {
+    setIsMenuOpen(false);
+    action();
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,20 +44,51 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
             >
               {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
             </Button>
-            <Button
-              variant="ghost"
-              onClick={onBookingCheck}
-              data-testid="button-booking-check"
-            >
-              예약확인
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={onAdmin}
-              data-testid="button-admin"
-            >
-              관리자
-            </Button>
+            <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  data-testid="button-menu"
+                >
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent>
+                <SheetHeader>
+                  <SheetTitle>메뉴</SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col gap-2 mt-8">
+                  <Button
+                    variant="ghost"
+                    className="justify-start text-base h-12"
+                    onClick={() => handleMenuItemClick(() => window.scrollTo({ top: 0, behavior: 'smooth' }))}
+                    data-testid="menu-home"
+                  >
+                    <Home className="w-5 h-5 mr-3" />
+                    홈
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="justify-start text-base h-12"
+                    onClick={() => handleMenuItemClick(onStart)}
+                    data-testid="menu-start"
+                  >
+                    <PlayCircle className="w-5 h-5 mr-3" />
+                    시작하기
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    className="justify-start text-base h-12"
+                    onClick={() => handleMenuItemClick(onBookingCheck)}
+                    data-testid="menu-booking"
+                  >
+                    <Calendar className="w-5 h-5 mr-3" />
+                    예약확인
+                  </Button>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </header>
