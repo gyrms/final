@@ -39,7 +39,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
           <div className="flex items-center gap-2">
             {/* Battery Body */}
             <div
-              className={`relative flex-1 h-28 rounded-lg border-4 ${getBorderColor()} transition-colors duration-300 overflow-hidden bg-card ${getGlowColor()} shadow-lg`}
+              className={`relative flex-1 h-24 rounded-lg border-4 ${getBorderColor()} transition-colors duration-300 overflow-hidden bg-card ${getGlowColor()} shadow-lg`}
             >
               {/* Battery Fill */}
               <div
@@ -49,7 +49,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
               
               {/* Percentage Display */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <span className="text-3xl font-bold text-foreground transition-colors duration-300">
+                <span className="text-2xl font-bold text-foreground transition-colors duration-300">
                   {value}%
                 </span>
               </div>
@@ -70,7 +70,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
 
             {/* Battery Terminal */}
             <div
-              className={`w-4 h-14 rounded-r ${getColor()} transition-colors duration-300`}
+              className={`w-4 h-12 rounded-r ${getColor()} transition-colors duration-300`}
             />
           </div>
         </div>
