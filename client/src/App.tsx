@@ -90,6 +90,7 @@ function App() {
           onBack={handleBackToInput}
           onHome={handleBackToLanding}
           onBookingCheck={handleBookingCheck}
+          onBookingStart={handleBookingStart}
         />
       )}
       {currentScreen === "booking" && (

@@ -130,17 +130,39 @@ const mockPlaces: Place[] = [
   },
 ];
 
+import type { PlaceInfo } from "./LandingPage";
+
 interface RecommendationPageProps {
   onBack: () => void;
   onHome?: () => void;
   onBookingCheck?: () => void;
+  onBookingStart?: (place: PlaceInfo) => void;
 }
 
-export function RecommendationPage({ onBack, onHome, onBookingCheck }: RecommendationPageProps) {
+export function RecommendationPage({ onBack, onHome, onBookingCheck, onBookingStart }: RecommendationPageProps) {
   const [view, setView] = useState<"grid" | "map">("grid");
   const [places] = useState<Place[]>(mockPlaces);
-  const [bookingPlace, setBookingPlace] = useState<Place | null>(null);
   const [similarPlace, setSimilarPlace] = useState<Place | null>(null);
+
+  const handleBooking = (place: Place) => {
+    if (onBookingStart) {
+      // Place를 PlaceInfo로 변환
+      const placeInfo: PlaceInfo = {
+        id: place.id,
+        name: place.name,
+        category: place.category,
+        distance: place.distance,
+        rating: place.rating,
+        reviewCount: place.reviewCount,
+        address: "서울시 강남구", // 실제 구현 시 장소별 주소 데이터 필요
+        image: place.image,
+        isIndoor: place.isIndoor,
+        description: place.description,
+        cost: place.price === "$" ? "5,000원" : place.price === "$$" ? "15,000원" : place.price === "$$$" ? "30,000원" : "50,000원",
+      };
+      onBookingStart(placeInfo);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -177,7 +199,7 @@ export function RecommendationPage({ onBack, onHome, onBookingCheck }: Recommend
               <PlaceCard
                 key={place.id}
                 place={place}
-                onBook={() => setBookingPlace(place)}
+                onBook={() => handleBooking(place)}
                 onSimilar={() => setSimilarPlace(place)}
               />
             ))}
@@ -195,22 +217,6 @@ export function RecommendationPage({ onBack, onHome, onBookingCheck }: Recommend
           </div>
         )}
       </main>
-
-      <Dialog open={!!bookingPlace} onOpenChange={() => setBookingPlace(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>예약하기</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-4">
-            <p className="text-muted-foreground">
-              {bookingPlace?.name}의 예약 기능은 실제 구현 시 추가됩니다.
-            </p>
-            <Button className="w-full" onClick={() => setBookingPlace(null)}>
-              확인
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       <Dialog open={!!similarPlace} onOpenChange={() => setSimilarPlace(null)}>
         <DialogContent>
