@@ -3,11 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { StaminaSlider } from "./StaminaSlider";
 import { MoodSelector } from "./MoodSelector";
-import { CategorySelector } from "./CategorySelector";
+import { CategorySelector, getCategoryDbValues } from "./CategorySelector";
+import { getMoodDbValue } from "./MoodSelector";
+import { getKeywordDbValues } from "./InterestTags";
 import { InterestTags } from "./InterestTags";
 import { CurrentSituation } from "./CurrentSituation";
 import { Header } from "./Header";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { useLocation } from "@/contexts/LocationContext";
 
 interface InputFormProps {
   onSubmit: (data: FormData) => void;
@@ -23,11 +26,17 @@ export interface FormData {
 }
 
 export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) {
+  const { stamina, updateStamina, updateActivityLevel, updateMood, updateCategories, updateKeywords } = useLocation();
   const [step, setStep] = useState(1);
-  const [stamina, setStamina] = useState(50);
   const [mood, setMood] = useState<string | null>(null);
   const [categories, setCategories] = useState<string[]>(["all"]);
   const [tags, setTags] = useState<string[]>([]);
+
+  const getActivityLevel = (stamina: number): string => {
+    if (stamina < 30) return 'LOW';
+    if (stamina < 60) return 'MEDIUM';
+    return 'HIGH';
+  };
 
   const canProceedStep1 = mood !== null;
 
@@ -39,15 +48,27 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
 
   const handleQuickSearch = () => {
     if (canProceedStep1 && mood) {
+      const activityLevel = getActivityLevel(stamina);
+      updateActivityLevel(activityLevel);
+      updateMood(getMoodDbValue(mood));
+      updateCategories([]);
+      updateKeywords([]);
       onSubmit({ stamina, mood, categories: ["all"], tags: [] });
     }
   };
 
   const handleSubmit = () => {
     if (mood) {
-      // 카테고리가 선택되지 않았으면 "all"로 설정
-      const finalCategories = categories.length > 0 ? categories : ["all"];
-      onSubmit({ stamina, mood, categories: finalCategories, tags });
+      const activityLevel = getActivityLevel(stamina);
+      const finalCategories = categories.includes('all') ? [] : categories;
+      const dbCategories = getCategoryDbValues(finalCategories);
+      
+      updateActivityLevel(activityLevel);
+      updateMood(getMoodDbValue(mood));
+      updateCategories(dbCategories);
+      updateKeywords(getKeywordDbValues(tags));
+      
+      onSubmit({ stamina, mood, categories: finalCategories.length > 0 ? finalCategories : ["all"], tags });
     }
   };
 
@@ -128,7 +149,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
               </p>
             </div>
 
-            <StaminaSlider value={stamina} onChange={setStamina} />
+            <StaminaSlider value={stamina} onChange={updateStamina} />
             <MoodSelector selected={mood} onChange={setMood} />
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">

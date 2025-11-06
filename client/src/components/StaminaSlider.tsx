@@ -1,4 +1,4 @@
-import { Slider } from "@/components/ui/slider";
+import { useRef, useCallback } from "react";
 
 interface StaminaSliderProps {
   value: number;
@@ -6,6 +6,72 @@ interface StaminaSliderProps {
 }
 
 export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
+  const batteryRef = useRef<HTMLDivElement>(null);
+  const isDragging = useRef(false);
+
+  const calculateValue = useCallback((clientX: number) => {
+    if (!batteryRef.current) return value;
+    
+    const rect = batteryRef.current.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    
+    // 5단위로 반올림
+    const roundedValue = Math.max(10, Math.round(percentage / 5) * 5);
+    return Math.min(100, roundedValue);
+  }, [value]);
+
+  const handleStart = useCallback((clientX: number) => {
+    isDragging.current = true;
+    const newValue = calculateValue(clientX);
+    onChange(newValue);
+  }, [calculateValue, onChange]);
+
+  const handleMove = useCallback((clientX: number) => {
+    if (!isDragging.current) return;
+    const newValue = calculateValue(clientX);
+    onChange(newValue);
+  }, [calculateValue, onChange]);
+
+  const handleEnd = useCallback(() => {
+    isDragging.current = false;
+  }, []);
+
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    handleStart(e.clientX);
+    
+    const handleMouseMove = (e: MouseEvent) => handleMove(e.clientX);
+    const handleMouseUp = () => {
+      handleEnd();
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+    
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+  }, [handleStart, handleMove, handleEnd]);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    e.preventDefault();
+    const touch = e.touches[0];
+    handleStart(touch.clientX);
+    
+    const handleTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      handleMove(touch.clientX);
+    };
+    
+    const handleTouchEnd = () => {
+      handleEnd();
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
+    };
+    
+    document.addEventListener('touchmove', handleTouchMove, { passive: false });
+    document.addEventListener('touchend', handleTouchEnd);
+  }, [handleStart, handleMove, handleEnd]);
+
   const getGradient = () => {
     if (value < 30) return "from-red-500 to-red-600";
     if (value < 70) return "from-yellow-400 to-yellow-500";
@@ -45,14 +111,18 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
           <div className="flex items-center gap-2">
             {/* Battery Body */}
             <div
-              className={`relative flex-1 h-24 rounded-xl border-2 ${getBorderColor()} transition-all duration-500 overflow-hidden bg-gradient-to-b from-muted/30 to-muted/50 backdrop-blur-sm ${getShadowColor()} shadow-xl`}
+              ref={batteryRef}
+              className={`relative flex-1 h-24 rounded-xl border-2 ${getBorderColor()} transition-all duration-500 overflow-hidden bg-gradient-to-b from-muted/30 to-muted/50 backdrop-blur-sm ${getShadowColor()} shadow-xl cursor-pointer select-none`}
               style={{
                 boxShadow: `
                   inset 0 2px 4px rgba(0, 0, 0, 0.1),
                   inset 0 -2px 4px rgba(255, 255, 255, 0.05),
                   0 8px 32px ${value < 30 ? 'rgba(239, 68, 68, 0.3)' : value < 70 ? 'rgba(234, 179, 8, 0.3)' : 'rgba(34, 197, 94, 0.3)'}
-                `
+                `,
+                pointerEvents: 'all'
               }}
+              onMouseDown={handleMouseDown}
+              onTouchStart={handleTouchStart}
             >
               {/* Battery Fill with Gradient */}
               <div
@@ -84,18 +154,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
                 </span>
               </div>
 
-              {/* Invisible Slider Overlay */}
-              <div className="absolute inset-0 flex items-center px-4 z-20">
-                <Slider
-                  value={[value]}
-                  onValueChange={(vals) => onChange(vals[0])}
-                  min={10}
-                  max={100}
-                  step={5}
-                  className="w-full [&_[role=slider]]:opacity-0 [&_.relative.h-2]:opacity-0"
-                  data-testid="slider-stamina"
-                />
-              </div>
+
             </div>
 
             {/* Battery Terminal */}

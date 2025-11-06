@@ -1,15 +1,21 @@
 import { cn } from "@/lib/utils";
 
 const moods = [
-  { id: "joy", label: "신남", emoji: "😆", description: "뭔가 재밌는 걸 하고 싶어요!" },
-  { id: "excitement", label: "설렘", emoji: "✨", description: "새로운 경험이 기대돼요!" },
-  { id: "anxiety", label: "당황", emoji: "😳", description: "익숙한 곳이 좋을 것 같아요." },
-  { id: "calm", label: "차분", emoji: "🌿", description: "조용히 머무르고 싶어요." },
-  { id: "sadness", label: "우울", emoji: "😔", description: "위로가 필요해요." },
-  { id: "anger", label: "버럭", emoji: "😤", description: "스트레스 풀고 싶어요!" },
-  { id: "fear", label: "소심", emoji: "😟", description: "편안하고 안전한 게 좋아요." },
-  { id: "ennui", label: "따분", emoji: "🥱", description: "심심해요. 새로운 자극이 필요해요." },
+  { id: "joy", label: "신남", emoji: "😆", description: "뭔가 재밌는 걸 하고 싶어요!", dbValue: "EXCITED" },
+  { id: "excitement", label: "설렘", emoji: "✨", description: "새로운 경험이 기대돼요!", dbValue: "THRILLED" },
+  { id: "anxiety", label: "당황", emoji: "😳", description: "익숙한 곳이 좋을 것 같아요.", dbValue: "CONFUSED" },
+  { id: "calm", label: "차분", emoji: "🌿", description: "조용히 머무르고 싶어요.", dbValue: "CALM" },
+  { id: "sadness", label: "우울", emoji: "😔", description: "위로가 필요해요.", dbValue: "DEPRESSED" },
+  { id: "anger", label: "버럭", emoji: "😤", description: "스트레스 풀고 싶어요!", dbValue: "ANGRY" },
+  { id: "fear", label: "소심", emoji: "😟", description: "편안하고 안전한 게 좋아요.", dbValue: "TIMID" },
+  { id: "ennui", label: "따분", emoji: "🥱", description: "심심해요. 새로운 자극이 필요해요.", dbValue: "BORED" },
 ];
+
+// 기분 변환 유틸리티
+export const getMoodDbValue = (selectedId: string): string => {
+  const mood = moods.find(m => m.id === selectedId);
+  return mood?.dbValue || selectedId.toUpperCase();
+};
 
 interface MoodSelectorProps {
   selected: string | null;

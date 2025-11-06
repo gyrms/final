@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { PlaceCard, type Place } from "./PlaceCard";
 import { MapView } from "./MapView";
@@ -6,6 +6,8 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "./Header";
 import { LayoutGrid, Map, ArrowLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useLocation } from "@/contexts/LocationContext";
+import { getCategoryDbValues, getCategoryDisplayName } from "./CategorySelector";
 
 import coffeeImg from '@assets/generated_images/Modern_coffee_shop_interior_fe3a3e26.png';
 import sportsImg from '@assets/generated_images/Indoor_leisure_sports_center_0302f49b.png';
@@ -59,76 +61,76 @@ const mockPlaces: Place[] = [
     image: tourismImg,
     keywords: ["역사", "산책", "사진"],
   },
-  {
-    id: 4,
-    name: "프리미엄 다이닝",
-    category: "식당",
-    rating: 4.6,
-    reviewCount: 312,
-    price: "$$$$",
-    distance: 1.8,
-    isIndoor: true,
-    confidence: 85,
-    description: "고급스러운 분위기의 파인 다이닝 레스토랑",
-    image: restaurantImg,
-    keywords: ["고급", "데이트", "와인"],
-  },
-  {
-    id: 5,
-    name: "현대 미술관",
-    category: "관광지",
-    rating: 4.7,
-    reviewCount: 423,
-    price: "$$",
-    distance: 2.1,
-    isIndoor: true,
-    confidence: 90,
-    description: "현대 예술 작품을 감상할 수 있는 갤러리",
-    image: galleryImg,
-    keywords: ["예술", "전시", "문화"],
-  },
-  {
-    id: 6,
-    name: "야외 공연장",
-    category: "공연",
-    rating: 4.8,
-    reviewCount: 298,
-    price: "$$$",
-    distance: 4.2,
-    isIndoor: false,
-    confidence: 87,
-    description: "자연 속에서 즐기는 라이브 공연",
-    image: concertImg,
-    keywords: ["음악", "공연", "야외"],
-  },
-  {
-    id: 7,
-    name: "도심 공원",
-    category: "관광지",
-    rating: 4.5,
-    reviewCount: 645,
-    price: "$",
-    distance: 1.5,
-    isIndoor: false,
-    confidence: 83,
-    description: "산책과 휴식을 위한 아름다운 도시 공원",
-    image: parkImg,
-    keywords: ["산책", "휴식", "자연"],
-  },
-  {
-    id: 8,
-    name: "디저트 카페",
-    category: "카페",
-    rating: 4.9,
-    reviewCount: 412,
-    price: "$$",
-    distance: 0.9,
-    isIndoor: true,
-    confidence: 94,
-    description: "예쁜 디저트와 인테리어가 돋보이는 감성 카페",
-    image: dessertImg,
-    keywords: ["디저트", "감성", "인스타"],
-  },
+  // {
+  //   id: 4,
+  //   name: "프리미엄 다이닝",
+  //   category: "식당",
+  //   rating: 4.6,
+  //   reviewCount: 312,
+  //   price: "$$$$",
+  //   distance: 1.8,
+  //   isIndoor: true,
+  //   confidence: 85,
+  //   description: "고급스러운 분위기의 파인 다이닝 레스토랑",
+  //   image: restaurantImg,
+  //   keywords: ["고급", "데이트", "와인"],
+  // },
+  // {
+  //   id: 5,
+  //   name: "현대 미술관",
+  //   category: "관광지",
+  //   rating: 4.7,
+  //   reviewCount: 423,
+  //   price: "$$",
+  //   distance: 2.1,
+  //   isIndoor: true,
+  //   confidence: 90,
+  //   description: "현대 예술 작품을 감상할 수 있는 갤러리",
+  //   image: galleryImg,
+  //   keywords: ["예술", "전시", "문화"],
+  // },
+  // {
+  //   id: 6,
+  //   name: "야외 공연장",
+  //   category: "공연",
+  //   rating: 4.8,
+  //   reviewCount: 298,
+  //   price: "$$$",
+  //   distance: 4.2,
+  //   isIndoor: false,
+  //   confidence: 87,
+  //   description: "자연 속에서 즐기는 라이브 공연",
+  //   image: concertImg,
+  //   keywords: ["음악", "공연", "야외"],
+  // },
+  // {
+  //   id: 7,
+  //   name: "도심 공원",
+  //   category: "관광지",
+  //   rating: 4.5,
+  //   reviewCount: 645,
+  //   price: "$",
+  //   distance: 1.5,
+  //   isIndoor: false,
+  //   confidence: 83,
+  //   description: "산책과 휴식을 위한 아름다운 도시 공원",
+  //   image: parkImg,
+  //   keywords: ["산책", "휴식", "자연"],
+  // },
+  // {
+  //   id: 8,
+  //   name: "디저트 카페",
+  //   category: "카페",
+  //   rating: 4.9,
+  //   reviewCount: 412,
+  //   price: "$$",
+  //   distance: 0.9,
+  //   isIndoor: true,
+  //   confidence: 94,
+  //   description: "예쁜 디저트와 인테리어가 돋보이는 감성 카페",
+  //   image: dessertImg,
+  //   keywords: ["디저트", "감성", "인스타"],
+  // },
 ];
 
 import type { PlaceInfo } from "./LandingPage";
@@ -141,9 +143,94 @@ interface RecommendationPageProps {
 }
 
 export function RecommendationPage({ onBack, onHome, onBookingCheck, onBookingStart }: RecommendationPageProps) {
+  const { latitude, longitude, stamina, mood, weather, categories, keywords } = useLocation();
   const [view, setView] = useState<"grid" | "map">("grid");
-  const [places] = useState<Place[]>(mockPlaces);
+  const [places, setPlaces] = useState<Place[]>([]);
   const [similarPlace, setSimilarPlace] = useState<Place | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [hasMore, setHasMore] = useState(true);
+
+  const fetchPlaces = async (isLoadMore = false) => {
+    if (isLoadMore) {
+      setLoadingMore(true);
+    } else {
+      setLoading(true);
+      setOffset(0);
+      setHasMore(true);
+    }
+    
+    try {
+      const params = new URLSearchParams();
+      if (categories.length > 0) params.append('category', categories[0]);
+      params.append('userLat', latitude.toString());
+      params.append('userLng', longitude.toString());
+      params.append('weatherType', (weather || 'Clear').toUpperCase());
+      params.append('staminaLevel', stamina.toString());
+      params.append('emotionState', mood || 'CALM');
+      if (keywords.length > 0) params.append('interestTags', keywords.join(','));
+      params.append('limit', '10');
+      
+      const response = await fetch(`/api/spots?${params.toString()}`);
+      const dbPlaces = response.ok ? await response.json() : [];
+      
+      const convertedDbPlaces: Place[] = dbPlaces.map((place: any, index: number) => ({
+        id: place.id + 1000 + (isLoadMore ? offset : 0),
+        name: place.name,
+        category: getCategoryDisplayName(place.category) || '기타',
+        rating: place.ratingAvg || 4.5,
+        reviewCount: Math.floor(Math.random() * 500) + 50,
+        price: place.price > 0 ? `${place.price.toLocaleString()}원` : '무료',
+        distance: parseFloat((Math.random() * 5 + 0.5).toFixed(1)),
+        isIndoor: place.isIndoor === 'Y',
+        confidence: 85,
+        description: place.description || '추천 장소입니다',
+        image: place.image || mockPlaces[index % mockPlaces.length].image,
+        keywords: ['추천', '인기']
+      }));
+      
+      if (isLoadMore) {
+        setPlaces(prev => [...prev, ...convertedDbPlaces]);
+        setOffset(prev => prev + 10);
+      } else {
+        setPlaces([...mockPlaces, ...convertedDbPlaces]);
+        setOffset(10);
+      }
+      
+      if (dbPlaces.length < 10) {
+        setHasMore(false);
+      }
+    } catch (error) {
+      if (!isLoadMore) {
+        setPlaces(mockPlaces);
+      }
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPlaces();
+  }, [latitude, longitude, stamina, mood, weather, categories, keywords]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (loadingMore || !hasMore) return;
+      
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      
+      if (scrollTop + windowHeight >= documentHeight - 100) {
+        fetchPlaces(true);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [loadingMore, hasMore, offset, latitude, longitude, stamina, mood, weather, categories, keywords]);
 
   const handleBooking = (place: Place) => {
     if (onBookingStart) {
@@ -172,10 +259,10 @@ export function RecommendationPage({ onBack, onHome, onBookingCheck, onBookingSt
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
           <h2 className="text-3xl font-bold text-foreground mb-2">
-            추천 장소 {places.length}곳
+            {loading ? '장소를 불러오는 중...' : `추천 장소 ${places.length}곳`}
           </h2>
           <p className="text-muted-foreground">
-            당신의 상태에 맞는 완벽한 장소들입니다
+            {loading ? '데이터베이스에서 가까운 장소를 찾고 있습니다' : '당신의 상태에 맞는 완벽한 장소들입니다'}
           </p>
         </div>
 
@@ -194,17 +281,37 @@ export function RecommendationPage({ onBack, onHome, onBookingCheck, onBookingSt
           </Tabs>
         </div>
 
-        {view === "grid" ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {places.map((place) => (
-              <PlaceCard
-                key={place.id}
-                place={place}
-                onBook={() => handleBooking(place)}
-                onSimilar={() => setSimilarPlace(place)}
-              />
-            ))}
+        {loading ? (
+          <div className="flex justify-center items-center h-64">
+            <div className="text-center">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+              <p className="text-muted-foreground">데이터베이스에서 장소 정보를 불러오고 있습니다...</p>
+            </div>
           </div>
+        ) : view === "grid" ? (
+          <>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {places.map((place) => (
+                <PlaceCard
+                  key={place.id}
+                  place={place}
+                  onBook={() => handleBooking(place)}
+                  onSimilar={() => setSimilarPlace(place)}
+                />
+              ))}
+            </div>
+            {loadingMore && (
+              <div className="flex justify-center items-center py-8">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <span className="ml-2 text-muted-foreground">더 많은 장소를 불러오는 중...</span>
+              </div>
+            )}
+            {!hasMore && places.length > 3 && (
+              <div className="text-center py-8 text-muted-foreground">
+                모든 장소를 불러왔습니다.
+              </div>
+            )}
+          </>
         ) : (
           <MapView
             places={places}

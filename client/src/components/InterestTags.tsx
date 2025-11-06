@@ -2,6 +2,77 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { useMemo } from "react";
 
+// 키워드 매핑 테이블
+const keywordMapping: Record<string, string> = {
+  "액티비티": "ACTIVITY",
+  "드라이브코스": "DRIVE_COURSE",
+  "자전거/라이딩": "CYCLING",
+  "서핑/수상레저": "WATER_SPORTS",
+  "트래킹/하이킹": "HIKING",
+  "캠핑/글램핑": "CAMPING",
+  "스파/온천": "SPA",
+  "원데이클래스": "ONE_DAY_CLASS",
+  "이색체험": "UNIQUE_EXP",
+  "가족여행": "FAMILY",
+  "자연/풍경": "NATURE",
+  "역사/유적지": "HISTORICAL",
+  "전망대/야경": "NIGHT_VIEW",
+  "공원/정원": "PARK",
+  "전통시장": "MARKET",
+  "박물관/미술관": "MUSEUM",
+  "문화유산": "HERITAGE",
+  "숨은명소": "HIDDEN_GEM",
+  "테마거리": "THEME_STREET",
+  "지역명소": "LOCAL_SPOT",
+  "카페투어": "CAFE_TOUR",
+  "예쁜디저트": "DESSERT",
+  "브런치카페": "BRUNCH_CAFE",
+  "루프탑카페": "ROOFTOP_CAFE",
+  "뷰맛집": "VIEW_CAFE",
+  "인생샷": "PHOTO_SPOT",
+  "핫플": "HOT_PLACE",
+  "신상카페": "NEW_CAFE",
+  "감성카페": "AESTHETIC_CAFE",
+  "현지인맛집": "LOCAL_FOOD",
+  "가성비맛집": "CHEAP_EATS",
+  "고급레스토랑": "FINE_DINING",
+  "식도락": "GOURMET",
+  "분위기좋은": "ATMOSPHERE",
+  "전통음식": "TRADITIONAL",
+  "세계요리": "WORLD_CUISINE",
+  "미슐랭/추천": "MICHELIN",
+  "길거리맛집": "STREET_FOOD",
+  "술한잔": "DRINKING",
+  "뮤지컬/콘서트": "MUSICAL",
+  "연극/공연": "THEATER",
+  "전시회": "EXHIBITION",
+  "페스티벌": "FESTIVAL",
+  "독립영화관": "INDIE_CINEMA",
+  "지역공연장": "LOCAL_VENUE",
+  "클래식/오케스트라": "CLASSICAL",
+  "공공예술/거리공연": "STREET_ART",
+  "예술교육": "ART_EDUCATION",
+  "문화행사캘린더": "CULTURAL_EVENT",
+  "신남/에너지": "EXCITING",
+  "설렘/새로운경험": "THRILLING",
+  "당황/익숙한곳": "FAMILIAR",
+  "차분/조용함": "CALM_SPACE",
+  "우울/위로": "HEALING",
+  "버럭/스트레스해소": "STRESS_RELIEF",
+  "소심/편안함": "SAFE_COMFORT",
+  "따분/새로운자극": "STIMULATING",
+  "비와도괜찮음": "RAIN_OK",
+  "야외활동": "OUTDOOR",
+  "실내공간": "INDOOR_SPACE",
+  "겨울테마": "WINTER_THEME",
+  "여름시원함": "SUMMER_COOL"
+};
+
+// 키워드 변환 유틸리티
+export const getKeywordDbValues = (selectedTags: string[]): string[] => {
+  return selectedTags.map(tag => keywordMapping[tag] || tag.toUpperCase());
+};
+
 // 카테고리별 해시태그 매핑
 const categoryTagsMap: Record<string, string[]> = {
   leisure: [
@@ -37,7 +108,6 @@ const categoryTagsMap: Record<string, string[]> = {
     "인생샷",
     "핫플",
     "신상카페",
-    "로스터리카페",
     "감성카페",
   ],
   restaurant: [

@@ -57,7 +57,7 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
             variant="secondary"
             className="text-xs bg-white/90 dark:bg-black/90 backdrop-blur-sm text-foreground"
           >
-            {place.distance}km
+            {place.distance.toFixed(1)}km
           </Badge>
         </div>
         
@@ -102,7 +102,7 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <MapPin className="w-4 h-4" />
-          <span>현재 위치에서 {place.distance}km</span>
+          <span>현재 위치에서 {place.distance.toFixed(1)}km</span>
         </div>
 
         <div className="space-y-2">

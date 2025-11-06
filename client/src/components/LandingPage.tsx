@@ -1,4 +1,5 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
+import { useLocation } from "@/contexts/LocationContext";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -81,9 +82,82 @@ const nearbyPlaces = [
   },
 ];
 
+interface DbPlace {
+  id: number;
+  name: string;
+  category: string;
+  description: string;
+  summary: string;
+  regionCode: string;
+  address: string;
+  latitude: number;
+  longitude: number;
+  isIndoor: string;
+  activityLevel: string;
+  ratingAvg: number;
+  price: number;
+  image: string;
+  productId: string | null;
+}
+
+const defaultImages = {
+  '카페': coffeeImg,
+  '레저': sportsImg,
+  '관광지': tourismImg,
+};
+
+const convertDbPlaceToPlace = (dbPlace: DbPlace, distance: number) => ({
+  id: dbPlace.id,
+  name: dbPlace.name,
+  category: dbPlace.category,
+  distance,
+  rating: dbPlace.ratingAvg,
+  reviewCount: Math.floor(Math.random() * 500) + 50,
+  address: dbPlace.address,
+  image: dbPlace.image || defaultImages[dbPlace.category as keyof typeof defaultImages] || coffeeImg,
+  isIndoor: dbPlace.isIndoor === 'Y',
+  description: dbPlace.description,
+  cost: dbPlace.price > 0 ? `${dbPlace.price.toLocaleString()}원` : '무료',
+});
+
 export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }: LandingPageProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
-  const [selectedPlace, setSelectedPlace] = useState<typeof nearbyPlaces[0] | null>(null);
+  const [places, setPlaces] = useState<PlaceInfo[]>(nearbyPlaces);
+  const [selectedPlace, setSelectedPlace] = useState<PlaceInfo | null>(null);
+  const [loading, setLoading] = useState(false);
+  const { latitude, longitude } = useLocation();
+
+  useEffect(() => {
+    const fetchNearbyPlaces = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(`/api/nearby-places?lat=${latitude}&lon=${longitude}&limit=3`);
+        const dbPlaces: DbPlace[] = await response.json();
+        
+        if (dbPlaces.length > 0) {
+          const convertedPlaces = dbPlaces.map((dbPlace, index) => {
+            // 하버사인 공식으로 정확한 거리 계산
+            const R = 6371; // 지구 반지름 (km)
+            const dLat = (dbPlace.latitude - latitude) * Math.PI / 180;
+            const dLon = (dbPlace.longitude - longitude) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(latitude * Math.PI / 180) * Math.cos(dbPlace.latitude * Math.PI / 180) *
+                      Math.sin(dLon/2) * Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const distance = Math.round(R * c * 10) / 10; // 소수점 1자리
+            return convertDbPlaceToPlace(dbPlace, distance);
+          });
+          setPlaces([...nearbyPlaces, ...convertedPlaces]);
+        }
+      } catch (error) {
+        console.error('Failed to fetch nearby places:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchNearbyPlaces();
+  }, [latitude, longitude]);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -194,7 +268,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
 
             <div className="overflow-hidden" ref={emblaRef}>
               <div className="flex gap-4">
-                {nearbyPlaces.map((place) => (
+                {places.map((place) => (
                   <div key={place.id} className="flex-[0_0_100%] min-w-0">
                     <Card className="overflow-hidden hover-elevate transition-all">
                       <div className="flex flex-col md:flex-row">
@@ -203,10 +277,9 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
                             src={place.image}
                             alt={place.name}
                             className="w-full h-full object-cover"
+                            style={{ minHeight: '320px', maxHeight: '320px' }}
                           />
-                          <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
-                            {place.category}
-                          </Badge>
+
                           <div className="absolute top-4 left-4 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
                             <MapPin className="w-4 h-4 text-primary" />
                             <span className="text-sm font-medium text-foreground">{place.distance}km</span>
@@ -235,8 +308,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
                             </div>
                             
                             <p className="text-muted-foreground leading-relaxed">
-                              현재 위치에서 가장 가까운 {place.category}입니다. 
-                              걸어서 약 {Math.round(place.distance * 12)}분 거리에 위치해 있습니다.
+                              {place.description}
                             </p>
                           </div>
                           

@@ -1,13 +1,27 @@
 import { cn } from "@/lib/utils";
 
 const categories = [
-  { id: "all", label: "전체", icon: "🌐" },
-  { id: "leisure", label: "레저", icon: "🏃" },
-  { id: "tourism", label: "관광지", icon: "🏛️" },
-  { id: "cafe", label: "카페", icon: "☕" },
-  { id: "restaurant", label: "식당", icon: "🍽️" },
-  { id: "performance", label: "공연", icon: "🎭" },
+  { id: "all", label: "전체", icon: "🌐", dbValue: "ALL" },
+  { id: "leisure", label: "레저", icon: "🏃", dbValue: "LEISURE" },
+  { id: "tourism", label: "관광지", icon: "🏛️", dbValue: "TOURIST" },
+  { id: "cafe", label: "카페", icon: "☕", dbValue: "CAFE" },
+  { id: "restaurant", label: "식당", icon: "🍽️", dbValue: "RESTAURANT" },
+  { id: "performance", label: "공연", icon: "🎭", dbValue: "SHOW" },
 ];
+
+// 카테고리 변환 유틸리티
+export const getCategoryDbValues = (selectedIds: string[]): string[] => {
+  if (selectedIds.includes("all") || selectedIds.length === 0) return [];
+  return selectedIds.map(id => {
+    const category = categories.find(cat => cat.id === id);
+    return category?.dbValue || id.toUpperCase();
+  });
+};
+
+export const getCategoryDisplayName = (dbValue: string): string => {
+  const category = categories.find(cat => cat.dbValue === dbValue);
+  return category?.label || dbValue;
+};
 
 interface CategorySelectorProps {
   selected: string[];

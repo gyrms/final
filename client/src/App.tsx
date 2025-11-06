@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { LocationProvider } from "@/contexts/LocationContext";
 import { SplashScreen } from "@/components/SplashScreen";
 import { LandingPage } from "@/components/LandingPage";
 import { InputForm, type FormData } from "@/components/InputForm";
@@ -77,7 +78,8 @@ function App() {
 
   return (
     <ThemeProvider>
-      <div className="flex flex-col min-h-screen">
+      <LocationProvider>
+        <div className="flex flex-col min-h-screen">
         {currentScreen === "splash" && (
           <SplashScreen onComplete={handleSplashComplete} />
         )}
@@ -119,8 +121,9 @@ function App() {
           />
         )}
         {currentScreen !== "splash" && currentScreen !== "loading" && <Footer />}
-      </div>
-      <Toaster />
+        </div>
+        <Toaster />
+      </LocationProvider>
     </ThemeProvider>
   );
 }
