@@ -119,7 +119,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
       <main className="max-w-5xl mx-auto px-4 py-8">
         {step === 1 ? (
           <div className="space-y-8">
-            <div>
+            <div className="text-center">
               <h2 className="text-2xl font-bold mb-2 text-foreground">
                 기본 정보를 알려주세요
               </h2>
