@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { MapPin, Menu, Home, PlayCircle, Calendar, Moon, Sun } from "lucide-react";
+import { Menu, Home, PlayCircle, Calendar, Moon, Sun } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { AnimatedLogo } from "./AnimatedLogo";
 import {
   Sheet,
   SheetContent,
@@ -36,14 +37,11 @@ export function Header({ onHome, onStart, onBookingCheck }: HeaderProps) {
   return (
     <header className="border-b border-border sticky top-0 bg-background z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        <button 
-          className="flex items-center gap-2 hover-elevate active-elevate-2 px-2 py-1 rounded-md transition-all"
+        <AnimatedLogo 
           onClick={handleLogoClick}
-          data-testid="button-logo-home"
-        >
-          <MapPin className="w-6 h-6 text-primary" />
-          <span className="text-xl font-bold text-foreground">now trip</span>
-        </button>
+          className="text-xl"
+          testId="button-logo-home"
+        />
         <div className="flex items-center gap-2">
           <Button
             variant="ghost"
