@@ -77,9 +77,20 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               지금 여기서 뭐하면 좋을까?
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground mb-12">
-              당신의 체력과 기분으로 완벽한 장소를 추천해드립니다
-            </p>
+            <div className="text-lg md:text-xl text-muted-foreground mb-12 space-y-6 max-w-3xl mx-auto">
+              <p className="leading-relaxed">
+                지금 당신이 있는 곳에서<br />
+                바로 즐길 수 있는 레저, 산책, 전시, 카페, 공연을 한 번에 보여드릴게요.
+              </p>
+              <p className="leading-relaxed">
+                복잡한 검색은 그만.<br />
+                기분과 상황만 알려주세요.<br />
+                AI가 지금 가장 잘 맞는 순간을 찾아드립니다.
+              </p>
+              <p className="leading-relaxed font-medium">
+                지금 이 순간을 더 특별하게.
+              </p>
+            </div>
             <Button
               size="lg"
               className="text-lg px-12 py-6 h-auto"
