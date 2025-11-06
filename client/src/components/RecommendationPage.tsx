@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PlaceCard, type Place } from "./PlaceCard";
+import { MapView } from "./MapView";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "./Header";
 import { LayoutGrid, Map, ArrowLeft } from "lucide-react";
@@ -205,16 +206,11 @@ export function RecommendationPage({ onBack, onHome, onBookingCheck, onBookingSt
             ))}
           </div>
         ) : (
-          <div className="bg-muted rounded-lg p-12 text-center min-h-[600px] flex flex-col items-center justify-center">
-            <Map className="w-16 h-16 text-muted-foreground mb-4" />
-            <h3 className="text-xl font-semibold text-foreground mb-2">
-              지도뷰
-            </h3>
-            <p className="text-muted-foreground max-w-md">
-              실제 구현 시 Google Maps 또는 Kakao Maps API를 통합하여
-              추천 장소들의 위치를 지도에 표시합니다
-            </p>
-          </div>
+          <MapView
+            places={places}
+            onBook={handleBooking}
+            onSimilar={(place) => setSimilarPlace(place)}
+          />
         )}
       </main>
 
