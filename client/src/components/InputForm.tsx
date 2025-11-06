@@ -28,7 +28,6 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
   const [tags, setTags] = useState<string[]>([]);
 
   const canProceedStep1 = mood !== null;
-  const canSubmit = categories.length > 0;
 
   const handleNext = () => {
     if (step === 1 && canProceedStep1) {
@@ -43,8 +42,10 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
   };
 
   const handleSubmit = () => {
-    if (canSubmit && mood) {
-      onSubmit({ stamina, mood, categories, tags });
+    if (mood) {
+      // 카테고리가 선택되지 않았으면 "all"로 설정
+      const finalCategories = categories.length > 0 ? categories : ["all"];
+      onSubmit({ stamina, mood, categories: finalCategories, tags });
     }
   };
 
@@ -127,10 +128,9 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
               <Button
                 size="lg"
                 onClick={handleSubmit}
-                disabled={!canSubmit}
                 data-testid="button-submit"
               >
-                장소 추천받기
+                추천받기
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
