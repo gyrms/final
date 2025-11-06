@@ -71,6 +71,16 @@ interface InterestTagsProps {
   selectedCategories: string[];
 }
 
+// 카테고리 ID를 한글 라벨로 변환
+const categoryLabels: Record<string, string> = {
+  all: "선택사항",
+  leisure: "레저",
+  tourism: "관광지",
+  cafe: "카페",
+  restaurant: "식당",
+  performance: "공연",
+};
+
 export function InterestTags({
   selected,
   onChange,
@@ -82,6 +92,23 @@ export function InterestTags({
     } else {
       onChange([...selected, tag]);
     }
+  };
+
+  // 선택된 카테고리 라벨 생성
+  const getCategoryLabel = (): string => {
+    if (!selectedCategories || selectedCategories.length === 0) {
+      return "선택사항";
+    }
+    
+    if (selectedCategories.includes("all")) {
+      return "선택사항";
+    }
+
+    const labels = selectedCategories
+      .filter((cat) => cat !== "all")
+      .map((cat) => categoryLabels[cat] || cat);
+    
+    return labels.join(", ");
   };
 
   // 선택된 카테고리에 따라 표시할 태그 결정
@@ -115,11 +142,13 @@ export function InterestTags({
     return null;
   }
 
+  const categoryLabel = getCategoryLabel();
+
   return (
     <div className="space-y-4" data-testid="interest-tags">
       <div className="flex items-center justify-between">
         <label className="text-lg font-semibold text-foreground">
-          관심 키워드 (선택사항)
+          관심 키워드 ({categoryLabel})
         </label>
         {selected.length > 0 && (
           <span className="text-sm text-primary font-medium">
