@@ -302,7 +302,7 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
                 <span className="font-semibold text-foreground">now trip</span>
               </button>
               <p className="text-sm text-muted-foreground italic">
-                지금 여기에 스며드는 여가.
+                지금 이순간 스며드는 여가.
               </p>
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
