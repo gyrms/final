@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import nolLogoImg from "@assets/img_nol_1762435630749.png";
 
 const textSequence = [
   { text: "NOL NOW", duration: 3000 },
@@ -51,10 +52,17 @@ export function AnimatedLogo({ onClick, className, testId }: AnimatedLogoProps) 
       onClick={onClick}
       data-testid={testId}
     >
-      <div className="w-7 h-7 flex items-center justify-center bg-white border-2 border-primary rounded-lg">
-        <span className="text-primary font-black text-lg" style={{ fontFamily: 'Arial Rounded MT Bold, system-ui, sans-serif' }}>
-          N
-        </span>
+      <div className="w-8 h-8 flex items-center justify-center overflow-hidden">
+        <img 
+          src={nolLogoImg} 
+          alt="N" 
+          className="h-full w-auto object-cover"
+          style={{ 
+            objectPosition: '-2px 0',
+            transform: 'scale(1.8)',
+            maxWidth: 'none'
+          }}
+        />
       </div>
       <div className="relative overflow-hidden min-w-[100px] h-7 flex items-center">
         <span
