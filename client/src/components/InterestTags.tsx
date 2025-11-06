@@ -86,13 +86,17 @@ export function InterestTags({
 
   // 선택된 카테고리에 따라 표시할 태그 결정
   const getVisibleTags = (): string[] => {
-    // selectedCategories가 없거나 비어있거나 "전체" 선택 시 모든 태그 표시
-    if (
-      !selectedCategories ||
-      selectedCategories.length === 0 ||
-      selectedCategories.includes("all")
-    ) {
-      return Object.values(categoryTagsMap).flat();
+    // "전체" 선택 시 랜덤 5개 태그만 표시
+    if (selectedCategories.includes("all")) {
+      const allTags = Object.values(categoryTagsMap).flat();
+      // 랜덤 섞기
+      const shuffled = [...allTags].sort(() => Math.random() - 0.5);
+      return shuffled.slice(0, 5);
+    }
+
+    // selectedCategories가 없거나 비어있으면 표시하지 않음
+    if (!selectedCategories || selectedCategories.length === 0) {
+      return [];
     }
 
     // 선택된 카테고리들의 태그만 합쳐서 반환
@@ -114,7 +118,7 @@ export function InterestTags({
   return (
     <div className="space-y-4" data-testid="interest-tags">
       <div className="flex items-center justify-between">
-        <label className="text-sm font-medium text-muted-foreground">
+        <label className="text-lg font-semibold text-foreground">
           관심 키워드 (선택사항)
         </label>
         {selected.length > 0 && (
@@ -124,13 +128,13 @@ export function InterestTags({
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-5 gap-3">
         {visibleTags.map((tag) => (
           <Badge
             key={tag}
             variant={selected.includes(tag) ? "default" : "outline"}
             className={cn(
-              "cursor-pointer hover-elevate active-elevate-2",
+              "cursor-pointer hover-elevate active-elevate-2 px-4 py-2 text-sm justify-center",
               selected.includes(tag) && "bg-primary text-primary-foreground"
             )}
             onClick={() => handleToggle(tag)}
