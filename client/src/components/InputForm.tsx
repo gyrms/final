@@ -6,7 +6,7 @@ import { MoodSelector } from "./MoodSelector";
 import { CategorySelector } from "./CategorySelector";
 import { InterestTags } from "./InterestTags";
 import { CurrentSituation } from "./CurrentSituation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
 interface InputFormProps {
   onSubmit: (data: FormData) => void;
@@ -33,6 +33,12 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
   const handleNext = () => {
     if (step === 1 && canProceedStep1) {
       setStep(2);
+    }
+  };
+
+  const handleQuickSearch = () => {
+    if (canProceedStep1 && mood) {
+      onSubmit({ stamina, mood, categories: ["all"], tags: [] });
     }
   };
 
@@ -78,12 +84,24 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
             <StaminaSlider value={stamina} onChange={setStamina} />
             <MoodSelector selected={mood} onChange={setMood} />
 
-            <div className="flex justify-end pt-4">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={handleQuickSearch}
+                disabled={!canProceedStep1}
+                data-testid="button-quick-search"
+                className="flex-1 sm:flex-initial"
+              >
+                <Sparkles className="w-4 h-4 mr-2" />
+                바로검색
+              </Button>
               <Button
                 size="lg"
                 onClick={handleNext}
                 disabled={!canProceedStep1}
                 data-testid="button-next"
+                className="flex-1 sm:flex-initial"
               >
                 다음
                 <ArrowRight className="w-4 h-4 ml-2" />
