@@ -1,49 +1,81 @@
 import { Badge } from "@/components/ui/badge";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
 
-const tagGroups = [
-  {
-    id: "food",
-    title: "먹고 마시기",
-    tags: [
-      "맛집탐방",
-      "카페투어",
-      "예쁜디저트",
-      "현지인맛집",
-      "가성비맛집",
-      "고급레스토랑",
-      "술한잔",
-    ],
-  },
-  {
-    id: "activities",
-    title: "볼거리 & 즐길거리",
-    tags: ["자연/풍경", "인생샷", "야경", "액티비티", "쇼핑", "드라이브코스"],
-  },
-  {
-    id: "culture",
-    title: "문화 & 체험",
-    tags: ["역사/유적지", "박물관/미술관", "이색체험", "원데이클래스", "전통시장"],
-  },
-  {
-    id: "theme",
-    title: "테마",
-    tags: ["핫플", "신상", "숨은명소", "가족여행", "반려동물동반", "혼자여행"],
-  },
-];
+// 카테고리별 해시태그 매핑
+const categoryTagsMap: Record<string, string[]> = {
+  leisure: [
+    "액티비티",
+    "드라이브코스",
+    "자전거/라이딩",
+    "서핑/수상레저",
+    "트래킹/하이킹",
+    "캠핑/글램핑",
+    "스파/온천",
+    "원데이클래스",
+    "이색체험",
+    "가족여행",
+  ],
+  tourism: [
+    "자연/풍경",
+    "역사/유적지",
+    "전망대/야경",
+    "공원/정원",
+    "전통시장",
+    "박물관/미술관",
+    "문화유산",
+    "숨은명소",
+    "테마거리",
+    "지역명소",
+  ],
+  cafe: [
+    "카페투어",
+    "예쁜디저트",
+    "브런치카페",
+    "루프탑카페",
+    "뷰맛집",
+    "인생샷",
+    "핫플",
+    "신상카페",
+    "로스터리카페",
+    "감성카페",
+  ],
+  restaurant: [
+    "현지인맛집",
+    "가성비맛집",
+    "고급레스토랑",
+    "식도락",
+    "분위기좋은",
+    "전통음식",
+    "세계요리",
+    "미슐랭/추천",
+    "길거리맛집",
+    "술한잔",
+  ],
+  performance: [
+    "뮤지컬/콘서트",
+    "연극/공연",
+    "전시회",
+    "페스티벌",
+    "독립영화관",
+    "지역공연장",
+    "클래식/오케스트라",
+    "공공예술/거리공연",
+    "예술교육",
+    "문화행사캘린더",
+  ],
+};
 
 interface InterestTagsProps {
   selected: string[];
   onChange: (tags: string[]) => void;
+  selectedCategories: string[];
 }
 
-export function InterestTags({ selected, onChange }: InterestTagsProps) {
+export function InterestTags({
+  selected,
+  onChange,
+  selectedCategories,
+}: InterestTagsProps) {
   const handleToggle = (tag: string) => {
     if (selected.includes(tag)) {
       onChange(selected.filter((t) => t !== tag));
@@ -52,11 +84,38 @@ export function InterestTags({ selected, onChange }: InterestTagsProps) {
     }
   };
 
+  // 선택된 카테고리에 따라 표시할 태그 결정
+  const getVisibleTags = (): string[] => {
+    // selectedCategories가 없거나 비어있거나 "전체" 선택 시 모든 태그 표시
+    if (
+      !selectedCategories ||
+      selectedCategories.length === 0 ||
+      selectedCategories.includes("all")
+    ) {
+      return Object.values(categoryTagsMap).flat();
+    }
+
+    // 선택된 카테고리들의 태그만 합쳐서 반환
+    const tags = selectedCategories
+      .filter((cat) => cat !== "all")
+      .flatMap((cat) => categoryTagsMap[cat] || []);
+
+    // 중복 제거
+    return Array.from(new Set(tags));
+  };
+
+  const visibleTags = getVisibleTags();
+
+  // 선택된 카테고리가 없거나 태그가 없으면 표시하지 않음
+  if (!selectedCategories || selectedCategories.length === 0 || visibleTags.length === 0) {
+    return null;
+  }
+
   return (
     <div className="space-y-4" data-testid="interest-tags">
       <div className="flex items-center justify-between">
         <label className="text-sm font-medium text-muted-foreground">
-          관심 키워드 (선택)
+          관심 키워드 (선택사항)
         </label>
         {selected.length > 0 && (
           <span className="text-sm text-primary font-medium">
@@ -65,33 +124,22 @@ export function InterestTags({ selected, onChange }: InterestTagsProps) {
         )}
       </div>
 
-      <Accordion type="multiple" className="w-full">
-        {tagGroups.map((group) => (
-          <AccordionItem key={group.id} value={group.id}>
-            <AccordionTrigger className="text-sm font-medium">
-              {group.title}
-            </AccordionTrigger>
-            <AccordionContent>
-              <div className="flex flex-wrap gap-2 pt-2">
-                {group.tags.map((tag) => (
-                  <Badge
-                    key={tag}
-                    variant={selected.includes(tag) ? "default" : "outline"}
-                    className={cn(
-                      "cursor-pointer hover-elevate active-elevate-2",
-                      selected.includes(tag) && "bg-primary text-primary-foreground"
-                    )}
-                    onClick={() => handleToggle(tag)}
-                    data-testid={`badge-tag-${tag}`}
-                  >
-                    #{tag}
-                  </Badge>
-                ))}
-              </div>
-            </AccordionContent>
-          </AccordionItem>
+      <div className="flex flex-wrap gap-2">
+        {visibleTags.map((tag) => (
+          <Badge
+            key={tag}
+            variant={selected.includes(tag) ? "default" : "outline"}
+            className={cn(
+              "cursor-pointer hover-elevate active-elevate-2",
+              selected.includes(tag) && "bg-primary text-primary-foreground"
+            )}
+            onClick={() => handleToggle(tag)}
+            data-testid={`badge-tag-${tag}`}
+          >
+            #{tag}
+          </Badge>
         ))}
-      </Accordion>
+      </div>
     </div>
   );
 }

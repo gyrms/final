@@ -169,7 +169,11 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
 
             <CurrentSituation />
             <CategorySelector selected={categories} onChange={setCategories} />
-            <InterestTags selected={tags} onChange={setTags} />
+            <InterestTags 
+              selected={tags} 
+              onChange={setTags}
+              selectedCategories={categories}
+            />
 
             <div className="flex justify-center pt-4">
               <Button
