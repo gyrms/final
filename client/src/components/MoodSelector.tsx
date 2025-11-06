@@ -44,7 +44,7 @@ export function MoodSelector({ selected, onChange }: MoodSelectorProps) {
               {mood.emoji}
             </div>
             <div className={cn(
-              "text-sm font-semibold tracking-tight mb-1",
+              "text-xl font-bold tracking-tight mb-1",
               selected === mood.id ? "text-primary-foreground" : "text-foreground"
             )}>
               {mood.label}
