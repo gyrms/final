@@ -17,11 +17,17 @@ interface CategorySelectorProps {
 export function CategorySelector({ selected, onChange }: CategorySelectorProps) {
   const handleToggle = (categoryId: string) => {
     if (categoryId === "all") {
-      onChange(selected.includes("all") ? [] : ["all"]);
+      // "전체"를 클릭했을 때 - 이미 선택되어 있으면 해제하지 않음 (최소 1개 유지)
+      if (!selected.includes("all")) {
+        onChange(["all"]);
+      }
     } else {
       const newSelected = selected.filter((id) => id !== "all");
       if (newSelected.includes(categoryId)) {
-        onChange(newSelected.filter((id) => id !== categoryId));
+        // 마지막 1개 카테고리는 해제하지 않음
+        if (newSelected.length > 1) {
+          onChange(newSelected.filter((id) => id !== categoryId));
+        }
       } else {
         onChange([...newSelected, categoryId]);
       }
