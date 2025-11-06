@@ -26,7 +26,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
   const [step, setStep] = useState(1);
   const [stamina, setStamina] = useState(50);
   const [mood, setMood] = useState<string | null>(null);
-  const [categories, setCategories] = useState<string[]>([]);
+  const [categories, setCategories] = useState<string[]>(["all"]);
   const [tags, setTags] = useState<string[]>([]);
 
   const canProceedStep1 = mood !== null;

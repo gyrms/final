@@ -31,7 +31,7 @@ export function CategorySelector({ selected, onChange }: CategorySelectorProps) 
 
   return (
     <div className="space-y-4" data-testid="category-selector">
-      <label className="text-sm font-medium text-muted-foreground block">
+      <label className="text-3xl font-bold text-foreground block">
         어떤 장소를 찾으시나요?
       </label>
       <div className="flex flex-wrap gap-2">
