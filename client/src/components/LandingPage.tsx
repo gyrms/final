@@ -102,7 +102,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
       />
 
       <main>
-        <section className="py-20 md:py-32 px-4">
+        <section className="py-10 md:py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               당신의 지금을 위한 순간
