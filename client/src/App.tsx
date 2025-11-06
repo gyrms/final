@@ -1,29 +1,78 @@
-import { Switch, Route } from "wouter";
-import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { useState, useEffect } from "react";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { SplashScreen } from "@/components/SplashScreen";
+import { LandingPage } from "@/components/LandingPage";
+import { InputForm, type FormData } from "@/components/InputForm";
+import { LoadingScreen } from "@/components/LoadingScreen";
+import { RecommendationPage } from "@/components/RecommendationPage";
 import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/not-found";
 
-function Router() {
-  return (
-    <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
+type Screen = "splash" | "landing" | "input" | "loading" | "results";
 
 function App() {
+  const [currentScreen, setCurrentScreen] = useState<Screen>("splash");
+
+  useEffect(() => {
+    const visited = sessionStorage.getItem("visited");
+    if (visited) {
+      setCurrentScreen("landing");
+    }
+  }, []);
+
+  const handleSplashComplete = () => {
+    sessionStorage.setItem("visited", "true");
+    setCurrentScreen("landing");
+  };
+
+  const handleStart = () => {
+    setCurrentScreen("input");
+  };
+
+  const handleFormSubmit = (data: FormData) => {
+    console.log("Form data:", data);
+    setCurrentScreen("loading");
+    setTimeout(() => {
+      setCurrentScreen("results");
+    }, 2000);
+  };
+
+  const handleBackToLanding = () => {
+    setCurrentScreen("landing");
+  };
+
+  const handleBackToInput = () => {
+    setCurrentScreen("input");
+  };
+
+  const handleBookingCheck = () => {
+    console.log("Booking check clicked");
+  };
+
+  const handleAdmin = () => {
+    console.log("Admin clicked");
+  };
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      {currentScreen === "splash" && (
+        <SplashScreen onComplete={handleSplashComplete} />
+      )}
+      {currentScreen === "landing" && (
+        <LandingPage
+          onStart={handleStart}
+          onBookingCheck={handleBookingCheck}
+          onAdmin={handleAdmin}
+        />
+      )}
+      {currentScreen === "input" && (
+        <InputForm onSubmit={handleFormSubmit} onBack={handleBackToLanding} />
+      )}
+      {currentScreen === "loading" && <LoadingScreen />}
+      {currentScreen === "results" && (
+        <RecommendationPage onBack={handleBackToInput} />
+      )}
+      <Toaster />
+    </ThemeProvider>
   );
 }
 

@@ -1,0 +1,124 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { StaminaSlider } from "./StaminaSlider";
+import { MoodSelector } from "./MoodSelector";
+import { CategorySelector } from "./CategorySelector";
+import { InterestTags } from "./InterestTags";
+import { CurrentSituation } from "./CurrentSituation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+interface InputFormProps {
+  onSubmit: (data: FormData) => void;
+  onBack: () => void;
+}
+
+export interface FormData {
+  stamina: number;
+  mood: string;
+  categories: string[];
+  tags: string[];
+}
+
+export function InputForm({ onSubmit, onBack }: InputFormProps) {
+  const [step, setStep] = useState(1);
+  const [stamina, setStamina] = useState(50);
+  const [mood, setMood] = useState<string | null>(null);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [tags, setTags] = useState<string[]>([]);
+
+  const canProceedStep1 = mood !== null;
+  const canSubmit = categories.length > 0;
+
+  const handleNext = () => {
+    if (step === 1 && canProceedStep1) {
+      setStep(2);
+    }
+  };
+
+  const handleSubmit = () => {
+    if (canSubmit && mood) {
+      onSubmit({ stamina, mood, categories, tags });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <header className="border-b border-border sticky top-0 bg-background z-10">
+        <div className="max-w-3xl mx-auto px-4 py-4">
+          <div className="flex items-center justify-between mb-4">
+            <Button
+              variant="ghost"
+              onClick={() => step === 1 ? onBack() : setStep(1)}
+              data-testid="button-back"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              {step === 1 ? "처음으로" : "이전"}
+            </Button>
+            <div className="text-sm text-muted-foreground">
+              {step}/2 단계
+            </div>
+          </div>
+          <Progress value={(step / 2) * 100} className="h-2" />
+        </div>
+      </header>
+
+      <main className="max-w-3xl mx-auto px-4 py-8">
+        {step === 1 ? (
+          <div className="space-y-8">
+            <div>
+              <h2 className="text-2xl font-bold mb-2 text-foreground">
+                기본 정보를 알려주세요
+              </h2>
+              <p className="text-muted-foreground">
+                현재 당신의 상태를 선택해주세요
+              </p>
+            </div>
+
+            <StaminaSlider value={stamina} onChange={setStamina} />
+            <MoodSelector selected={mood} onChange={setMood} />
+
+            <div className="flex justify-end pt-4">
+              <Button
+                size="lg"
+                onClick={handleNext}
+                disabled={!canProceedStep1}
+                data-testid="button-next"
+              >
+                다음
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-8">
+            <div>
+              <h2 className="text-2xl font-bold mb-2 text-foreground">
+                세부 설정
+              </h2>
+              <p className="text-muted-foreground">
+                선호하는 카테고리와 관심사를 선택해주세요
+              </p>
+            </div>
+
+            <CategorySelector selected={categories} onChange={setCategories} />
+            <InterestTags selected={tags} onChange={setTags} />
+            <CurrentSituation onRefresh={() => console.log('Refresh location')} />
+
+            <div className="flex justify-end pt-4">
+              <Button
+                size="lg"
+                onClick={handleSubmit}
+                disabled={!canSubmit}
+                data-testid="button-submit"
+              >
+                장소 추천받기
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
