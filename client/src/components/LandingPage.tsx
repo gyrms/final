@@ -313,6 +313,42 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
             </div>
           </div>
         </section>
+
+        {/* NOL 광고 */}
+        <section className="py-12 px-4">
+          <div className="max-w-5xl mx-auto">
+            <Card className="overflow-hidden bg-gradient-to-r from-blue-600 to-cyan-500 border-0">
+              <div className="flex flex-col md:flex-row items-center justify-between p-8 md:p-12">
+                <div className="text-white mb-6 md:mb-0">
+                  <div className="text-sm font-medium mb-2 opacity-90">SPONSORED</div>
+                  <h3 className="text-3xl md:text-4xl font-bold mb-3">NOL Card</h3>
+                  <p className="text-lg mb-4 text-white/90">
+                    두바이와 UAE 전역을 자유롭게 여행하세요
+                  </p>
+                  <p className="text-white/80 mb-6 max-w-md">
+                    지하철, 버스, 트램 등 모든 대중교통을 하나의 카드로! 
+                    간편한 충전과 빠른 결제로 스마트한 여행을 경험하세요.
+                  </p>
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    className="bg-white text-blue-600 hover:bg-white/90 border-white"
+                  >
+                    자세히 알아보기
+                  </Button>
+                </div>
+                <div className="flex-shrink-0">
+                  <div className="w-64 h-40 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center border-2 border-white/20">
+                    <div className="text-center">
+                      <div className="text-6xl font-bold text-white mb-2">NOL</div>
+                      <div className="text-sm text-white/80">Your Smart Travel Card</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </section>
       </main>
 
       <footer className="border-t border-border py-12 px-4">
