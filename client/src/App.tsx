@@ -5,9 +5,10 @@ import { LandingPage } from "@/components/LandingPage";
 import { InputForm, type FormData } from "@/components/InputForm";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { RecommendationPage } from "@/components/RecommendationPage";
+import { BookingPage } from "@/components/BookingPage";
 import { Toaster } from "@/components/ui/toaster";
 
-type Screen = "splash" | "landing" | "input" | "loading" | "results";
+type Screen = "splash" | "landing" | "input" | "loading" | "results" | "booking";
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("splash");
@@ -45,7 +46,7 @@ function App() {
   };
 
   const handleBookingCheck = () => {
-    console.log("Booking check clicked");
+    setCurrentScreen("booking");
   };
 
   const handleAdmin = () => {
@@ -70,6 +71,9 @@ function App() {
       {currentScreen === "loading" && <LoadingScreen />}
       {currentScreen === "results" && (
         <RecommendationPage onBack={handleBackToInput} />
+      )}
+      {currentScreen === "booking" && (
+        <BookingPage onBack={handleBackToLanding} />
       )}
       <Toaster />
     </ThemeProvider>
