@@ -292,7 +292,7 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
       <footer className="border-t border-border py-12 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex flex-col items-center md:items-start gap-1">
+            <div className="flex flex-col md:flex-row items-center gap-2 md:gap-3">
               <button 
                 className="flex items-center gap-2 hover-elevate active-elevate-2 px-2 py-1 rounded-md transition-all"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
