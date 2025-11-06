@@ -141,7 +141,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
                 className="flex-1 sm:flex-initial"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                바로검색
+                바로 추천받기
               </Button>
               <Button
                 size="lg"
