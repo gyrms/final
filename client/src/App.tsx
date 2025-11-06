@@ -6,12 +6,14 @@ import { InputForm, type FormData } from "@/components/InputForm";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { RecommendationPage } from "@/components/RecommendationPage";
 import { BookingPage } from "@/components/BookingPage";
+import { BookingFormPage, type PlaceInfo } from "@/components/BookingFormPage";
 import { Toaster } from "@/components/ui/toaster";
 
-type Screen = "splash" | "landing" | "input" | "loading" | "results" | "booking";
+type Screen = "splash" | "landing" | "input" | "loading" | "results" | "booking" | "booking-form";
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("splash");
+  const [selectedPlace, setSelectedPlace] = useState<PlaceInfo | null>(null);
 
   useEffect(() => {
     const visited = sessionStorage.getItem("visited");
@@ -49,6 +51,15 @@ function App() {
     setCurrentScreen("booking");
   };
 
+  const handleBookingStart = (place: PlaceInfo) => {
+    setSelectedPlace(place);
+    setCurrentScreen("booking-form");
+  };
+
+  const handleBookingComplete = () => {
+    setCurrentScreen("booking");
+  };
+
   const handleAdmin = () => {
     console.log("Admin clicked");
   };
@@ -62,6 +73,7 @@ function App() {
         <LandingPage
           onStart={handleStart}
           onBookingCheck={handleBookingCheck}
+          onBookingStart={handleBookingStart}
           onAdmin={handleAdmin}
         />
       )}
@@ -84,6 +96,13 @@ function App() {
         <BookingPage 
           onBack={handleBackToLanding}
           onStart={handleStart}
+        />
+      )}
+      {currentScreen === "booking-form" && selectedPlace && (
+        <BookingFormPage
+          place={selectedPlace}
+          onBack={handleBackToLanding}
+          onComplete={handleBookingComplete}
         />
       )}
       <Toaster />

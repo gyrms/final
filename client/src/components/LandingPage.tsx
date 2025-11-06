@@ -18,9 +18,24 @@ import coffeeImg from '@assets/generated_images/Modern_coffee_shop_interior_fe3a
 import sportsImg from '@assets/generated_images/Indoor_leisure_sports_center_0302f49b.png';
 import tourismImg from '@assets/generated_images/Korean_tourism_landmark_c83f4d59.png';
 
+export interface PlaceInfo {
+  id: number;
+  name: string;
+  category: string;
+  distance: number;
+  rating: number;
+  reviewCount: number;
+  address: string;
+  image: string;
+  isIndoor: boolean;
+  description: string;
+  cost: string;
+}
+
 interface LandingPageProps {
   onStart: () => void;
   onBookingCheck: () => void;
+  onBookingStart: (place: PlaceInfo) => void;
   onAdmin: () => void;
 }
 
@@ -66,7 +81,7 @@ const nearbyPlaces = [
   },
 ];
 
-export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPageProps) {
+export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }: LandingPageProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [selectedPlace, setSelectedPlace] = useState<typeof nearbyPlaces[0] | null>(null);
 
@@ -413,8 +428,10 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
             </Button>
             <Button 
               onClick={() => {
-                setSelectedPlace(null);
-                onBookingCheck();
+                if (selectedPlace) {
+                  onBookingStart(selectedPlace);
+                  setSelectedPlace(null);
+                }
               }}
               data-testid="button-booking"
             >
