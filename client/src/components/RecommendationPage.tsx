@@ -27,6 +27,7 @@ const mockPlaces: Place[] = [
     confidence: 92,
     description: "아늑한 분위기의 모던한 카페입니다",
     image: coffeeImg,
+    keywords: ["조용한", "WiFi", "작업하기좋은"],
   },
   {
     id: 2,
@@ -40,6 +41,7 @@ const mockPlaces: Place[] = [
     confidence: 88,
     description: "다양한 액티비티를 즐길 수 있는 실내 스포츠 센터",
     image: sportsImg,
+    keywords: ["액티브", "헬스", "수영장"],
   },
   {
     id: 3,
@@ -53,6 +55,7 @@ const mockPlaces: Place[] = [
     confidence: 95,
     description: "역사와 자연이 어우러진 아름다운 관광 명소",
     image: tourismImg,
+    keywords: ["역사", "산책", "사진"],
   },
   {
     id: 4,
@@ -66,6 +69,7 @@ const mockPlaces: Place[] = [
     confidence: 85,
     description: "고급스러운 분위기의 파인 다이닝 레스토랑",
     image: restaurantImg,
+    keywords: ["고급", "데이트", "와인"],
   },
   {
     id: 5,
@@ -79,6 +83,7 @@ const mockPlaces: Place[] = [
     confidence: 90,
     description: "현대 예술 작품을 감상할 수 있는 갤러리",
     image: galleryImg,
+    keywords: ["예술", "전시", "문화"],
   },
   {
     id: 6,
@@ -92,6 +97,7 @@ const mockPlaces: Place[] = [
     confidence: 87,
     description: "자연 속에서 즐기는 라이브 공연",
     image: concertImg,
+    keywords: ["음악", "공연", "야외"],
   },
   {
     id: 7,
@@ -105,6 +111,7 @@ const mockPlaces: Place[] = [
     confidence: 83,
     description: "산책과 휴식을 위한 아름다운 도시 공원",
     image: parkImg,
+    keywords: ["산책", "휴식", "자연"],
   },
   {
     id: 8,
@@ -118,6 +125,7 @@ const mockPlaces: Place[] = [
     confidence: 94,
     description: "예쁜 디저트와 인테리어가 돋보이는 감성 카페",
     image: dessertImg,
+    keywords: ["디저트", "감성", "인스타"],
   },
 ];
 
