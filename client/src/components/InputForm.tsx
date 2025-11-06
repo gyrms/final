@@ -162,7 +162,8 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
                 선택 설정
               </h2>
               <p className="text-muted-foreground">
-                선호하는 카테고리와 관심사를 선택해주세요
+                여행은 멀리 가는 게 아니라,<br />
+                지금 이 순간을 좋아하는 일에서 시작됩니다.
               </p>
             </div>
 
