@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
 const moods = [
-  { id: "energetic", label: "활기참", emoji: "⚡" },
-  { id: "excited", label: "설렘", emoji: "✨" },
-  { id: "calm", label: "차분함", emoji: "🌊" },
-  { id: "stress-relief", label: "스트레스 해소", emoji: "🎯" },
-  { id: "healing", label: "힐링", emoji: "🌿" },
-  { id: "adventure", label: "도전", emoji: "🗺️" },
-  { id: "bored", label: "심심함", emoji: "😑" },
-  { id: "tired", label: "모르겠음", emoji: "😴" },
+  { id: "joy", label: "신남", emoji: "😆", description: "뭔가 재밌는 걸 하고 싶어요!" },
+  { id: "calm", label: "차분", emoji: "🌿", description: "조용히 머무르고 싶어요." },
+  { id: "sadness", label: "우울", emoji: "😔", description: "위로가 필요해요." },
+  { id: "disgust", label: "예민", emoji: "😑", description: "조용하고 사람 적은 곳이 좋아요." },
+  { id: "anger", label: "버럭", emoji: "😤", description: "스트레스 풀고 싶어요!" },
+  { id: "fear", label: "소심", emoji: "😟", description: "편안하고 안전한 게 좋아요." },
+  { id: "anxiety", label: "당황", emoji: "😳", description: "익숙한 곳이 좋을 것 같아요." },
+  { id: "ennui", label: "따분", emoji: "🥱", description: "심심해요. 새로운 자극이 필요해요." },
 ];
 
 interface MoodSelectorProps {
@@ -19,8 +19,8 @@ interface MoodSelectorProps {
 export function MoodSelector({ selected, onChange }: MoodSelectorProps) {
   return (
     <div className="space-y-4" data-testid="mood-selector">
-      <label className="text-sm font-medium text-muted-foreground block">
-        지금 기분은 어떠신가요? *
+      <label className="text-lg font-semibold text-foreground block">
+        지금, 당신은 어떤 기분인가요? *
       </label>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {moods.map((mood) => (
@@ -44,10 +44,16 @@ export function MoodSelector({ selected, onChange }: MoodSelectorProps) {
               {mood.emoji}
             </div>
             <div className={cn(
-              "text-sm font-semibold tracking-tight",
+              "text-sm font-semibold tracking-tight mb-1",
               selected === mood.id ? "text-primary-foreground" : "text-foreground"
             )}>
               {mood.label}
+            </div>
+            <div className={cn(
+              "text-xs leading-tight",
+              selected === mood.id ? "text-primary-foreground/80" : "text-muted-foreground"
+            )}>
+              {mood.description}
             </div>
           </button>
         ))}
