@@ -7,6 +7,7 @@ import { LoadingScreen } from "@/components/LoadingScreen";
 import { RecommendationPage } from "@/components/RecommendationPage";
 import { BookingPage } from "@/components/BookingPage";
 import { BookingFormPage, type PlaceInfo } from "@/components/BookingFormPage";
+import { Footer } from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 
 type Screen = "splash" | "landing" | "input" | "loading" | "results" | "booking" | "booking-form";
@@ -76,46 +77,49 @@ function App() {
 
   return (
     <ThemeProvider>
-      {currentScreen === "splash" && (
-        <SplashScreen onComplete={handleSplashComplete} />
-      )}
-      {currentScreen === "landing" && (
-        <LandingPage
-          onStart={handleStart}
-          onBookingCheck={handleBookingCheck}
-          onBookingStart={handleBookingStart}
-          onAdmin={handleAdmin}
-        />
-      )}
-      {currentScreen === "input" && (
-        <InputForm 
-          onSubmit={handleFormSubmit} 
-          onBack={handleBackToLanding}
-          onBookingCheck={handleBookingCheck}
-        />
-      )}
-      {currentScreen === "loading" && <LoadingScreen />}
-      {currentScreen === "results" && (
-        <RecommendationPage 
-          onBack={handleBackToInput}
-          onHome={handleBackToLanding}
-          onBookingCheck={handleBookingCheck}
-          onBookingStart={handleBookingStart}
-        />
-      )}
-      {currentScreen === "booking" && (
-        <BookingPage 
-          onBack={handleBackToLanding}
-          onStart={handleStart}
-        />
-      )}
-      {currentScreen === "booking-form" && selectedPlace && (
-        <BookingFormPage
-          place={selectedPlace}
-          onBack={handleBackFromBookingForm}
-          onComplete={handleBookingComplete}
-        />
-      )}
+      <div className="flex flex-col min-h-screen">
+        {currentScreen === "splash" && (
+          <SplashScreen onComplete={handleSplashComplete} />
+        )}
+        {currentScreen === "landing" && (
+          <LandingPage
+            onStart={handleStart}
+            onBookingCheck={handleBookingCheck}
+            onBookingStart={handleBookingStart}
+            onAdmin={handleAdmin}
+          />
+        )}
+        {currentScreen === "input" && (
+          <InputForm 
+            onSubmit={handleFormSubmit} 
+            onBack={handleBackToLanding}
+            onBookingCheck={handleBookingCheck}
+          />
+        )}
+        {currentScreen === "loading" && <LoadingScreen />}
+        {currentScreen === "results" && (
+          <RecommendationPage 
+            onBack={handleBackToInput}
+            onHome={handleBackToLanding}
+            onBookingCheck={handleBookingCheck}
+            onBookingStart={handleBookingStart}
+          />
+        )}
+        {currentScreen === "booking" && (
+          <BookingPage 
+            onBack={handleBackToLanding}
+            onStart={handleStart}
+          />
+        )}
+        {currentScreen === "booking-form" && selectedPlace && (
+          <BookingFormPage
+            place={selectedPlace}
+            onBack={handleBackFromBookingForm}
+            onComplete={handleBookingComplete}
+          />
+        )}
+        {currentScreen !== "splash" && currentScreen !== "loading" && <Footer />}
+      </div>
       <Toaster />
     </ThemeProvider>
   );
