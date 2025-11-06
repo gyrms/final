@@ -2,8 +2,16 @@ import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Header } from "./Header";
-import { MapPin, Sparkles, Navigation, Heart, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { MapPin, Sparkles, Navigation, Heart, Star, ChevronLeft, ChevronRight, DollarSign } from "lucide-react";
 import useEmblaCarousel from 'embla-carousel-react';
 
 import coffeeImg from '@assets/generated_images/Modern_coffee_shop_interior_fe3a3e26.png';
@@ -27,6 +35,8 @@ const nearbyPlaces = [
     address: "서울시 강남구 테헤란로 123",
     image: coffeeImg,
     isIndoor: true,
+    description: "아늑한 분위기의 모던한 커피 전문점입니다. 신선한 원두와 다양한 디저트를 제공하며, 조용한 작업 공간으로도 인기가 많습니다. Wi-Fi와 콘센트가 모든 좌석에 완비되어 있어 노트북 작업에도 최적화되어 있습니다.",
+    cost: "아메리카노 5,000원 / 케이크 6,000원",
   },
   {
     id: 2,
@@ -38,6 +48,8 @@ const nearbyPlaces = [
     address: "서울시 강남구 삼성로 456",
     image: sportsImg,
     isIndoor: true,
+    description: "최신 운동 기구와 전문 트레이너가 상주하는 프리미엄 스포츠 센터입니다. 헬스, 요가, 필라테스 등 다양한 프로그램을 제공하며, 사우나와 샤워 시설도 완비되어 있습니다.",
+    cost: "1일권 20,000원 / 월 회원권 120,000원",
   },
   {
     id: 3,
@@ -49,11 +61,14 @@ const nearbyPlaces = [
     address: "서울시 종로구 사직로 789",
     image: tourismImg,
     isIndoor: false,
+    description: "조선시대 왕실 정원으로 아름다운 전통 건축과 사계절 정원을 감상할 수 있습니다. 매일 오전/오후 문화해설사의 무료 해설 프로그램이 진행되며, 한복 체험도 가능합니다.",
+    cost: "입장료 3,000원 / 문화해설 무료",
   },
 ];
 
 export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPageProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [selectedPlace, setSelectedPlace] = useState<typeof nearbyPlaces[0] | null>(null);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -210,13 +225,13 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
                             </p>
                           </div>
                           
-                          <div className="mt-6">
+                          <div className="mt-6 flex justify-end">
                             <Button 
-                              size="lg" 
-                              className="w-full md:w-auto"
-                              onClick={onStart}
+                              size="lg"
+                              onClick={() => setSelectedPlace(place)}
+                              data-testid={`button-place-detail-${place.id}`}
                             >
-                              지금 추천받기
+                              지금 확인하기
                             </Button>
                           </div>
                         </div>
@@ -315,6 +330,99 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
           </div>
         </div>
       </footer>
+
+      <Dialog open={!!selectedPlace} onOpenChange={() => setSelectedPlace(null)}>
+        <DialogContent className="max-w-2xl" data-testid="dialog-place-detail">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-bold">
+              {selectedPlace?.name}
+            </DialogTitle>
+            <DialogDescription className="sr-only">
+              장소 상세 정보 및 예약
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6 py-4">
+            <div className="relative h-64 rounded-xl overflow-hidden">
+              <img
+                src={selectedPlace?.image}
+                alt={selectedPlace?.name}
+                className="w-full h-full object-cover"
+              />
+              <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                {selectedPlace?.category}
+              </Badge>
+            </div>
+
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="font-medium text-foreground mb-1">거리</p>
+                  <p className="text-muted-foreground">
+                    {selectedPlace?.distance}km (도보 약 {Math.round((selectedPlace?.distance || 0) * 12)}분)
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {selectedPlace?.address}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Sparkles className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="font-medium text-foreground mb-1">상세설명</p>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {selectedPlace?.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <DollarSign className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="font-medium text-foreground mb-1">비용</p>
+                  <p className="text-muted-foreground">
+                    {selectedPlace?.cost}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 pt-2 border-t">
+                <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                <span className="text-lg font-semibold text-foreground">
+                  {selectedPlace?.rating}
+                </span>
+                <span className="text-muted-foreground">
+                  ({selectedPlace?.reviewCount}개 리뷰)
+                </span>
+                <Badge variant="secondary" className="ml-auto">
+                  {selectedPlace?.isIndoor ? "실내" : "실외"}
+                </Badge>
+              </div>
+            </div>
+          </div>
+
+          <DialogFooter className="gap-2">
+            <Button 
+              variant="outline" 
+              onClick={() => setSelectedPlace(null)}
+              data-testid="button-close-dialog"
+            >
+              닫기
+            </Button>
+            <Button 
+              onClick={() => {
+                setSelectedPlace(null);
+                onBookingCheck();
+              }}
+              data-testid="button-booking"
+            >
+              예약하기
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
