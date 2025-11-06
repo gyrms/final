@@ -75,7 +75,7 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
         <section className="py-20 md:py-32 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
-              지금 여기서 뭐하면 좋을까?
+              당신의 지금을 위한 순간
             </h1>
             <div className="text-lg md:text-xl text-muted-foreground mb-12 space-y-6 max-w-3xl mx-auto">
               <p className="leading-relaxed">
