@@ -6,9 +6,9 @@ const moods = [
   { id: "calm", label: "차분함", emoji: "🌊" },
   { id: "stress-relief", label: "스트레스 해소", emoji: "🎯" },
   { id: "healing", label: "힐링", emoji: "🌿" },
-  { id: "adventure", label: "탐험", emoji: "🗺️" },
-  { id: "bored", label: "무료함", emoji: "😑" },
-  { id: "tired", label: "피로함", emoji: "😴" },
+  { id: "adventure", label: "도전", emoji: "🗺️" },
+  { id: "bored", label: "심심함", emoji: "😑" },
+  { id: "tired", label: "모르겠음", emoji: "😴" },
 ];
 
 interface MoodSelectorProps {
