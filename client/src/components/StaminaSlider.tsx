@@ -33,8 +33,8 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
   return (
     <div className="space-y-6" data-testid="stamina-slider">
       <div className="text-center">
-        <label className="text-base font-medium text-foreground mb-6 block">
-          현재 체력상태가 어떻게 되세요?
+        <label className="text-sm font-medium text-muted-foreground mb-6 block">
+          현재 체력 상태
         </label>
       </div>
 
