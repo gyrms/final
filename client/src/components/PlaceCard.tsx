@@ -35,44 +35,24 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
           alt={place.name}
           className="w-full h-full object-cover"
         />
-        {/* 1번 - 카테고리 분류 라벨 (좌상단) */}
+        {/* 실내/실외 아이콘 - 좌상단 */}
+        <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full p-2">
+          {place.isIndoor ? (
+            <Home className="w-4 h-4 text-foreground" />
+          ) : (
+            <Sun className="w-4 h-4 text-foreground" />
+          )}
+        </div>
+        {/* 카테고리 라벨 - 우상단 */}
         <Badge
-          className="absolute top-3 left-3 bg-primary text-primary-foreground"
+          className="absolute top-3 right-3 bg-primary text-primary-foreground"
           data-testid={`badge-category-${place.id}`}
         >
           {place.category}
         </Badge>
-        
-        {/* 2번 - 실내/실외 구분 라벨 (우상단) */}
-        <Badge
-          className="absolute top-3 right-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm text-foreground border border-border"
-          data-testid={`badge-indoor-${place.id}`}
-        >
-          {place.isIndoor ? (
-            <span className="flex items-center gap-1">
-              <Home className="w-3 h-3" />
-              실내
-            </span>
-          ) : (
-            <span className="flex items-center gap-1">
-              <Sun className="w-3 h-3" />
-              실외
-            </span>
-          )}
-        </Badge>
-
-        {/* 3번 - 거리 정보 (좌하단) */}
-        <Badge
-          className="absolute bottom-3 left-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm text-foreground border border-border"
-          data-testid={`badge-distance-${place.id}`}
-        >
-          <MapPin className="w-3 h-3 mr-1" />
-          {place.distance}km
-        </Badge>
-
-        {/* 4번 - 키워드 라벨 (우하단) */}
+        {/* 키워드 - 우하단 */}
         {place.keywords && place.keywords.length > 0 && (
-          <div className="absolute bottom-3 right-3 flex flex-wrap gap-1 justify-end max-w-[60%]">
+          <div className="absolute bottom-3 right-3 flex flex-wrap gap-1 justify-end max-w-[70%]">
             {place.keywords.slice(0, 3).map((keyword, index) => (
               <Badge
                 key={index}
@@ -80,7 +60,7 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
                 className="text-xs bg-white/90 dark:bg-black/90 backdrop-blur-sm text-foreground"
                 data-testid={`badge-keyword-${place.id}-${index}`}
               >
-                #{keyword}
+                {keyword}
               </Badge>
             ))}
           </div>
@@ -109,6 +89,10 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
           </div>
         </div>
 
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <MapPin className="w-4 h-4" />
+          <span>현재 위치에서 {place.distance}km</span>
+        </div>
 
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
