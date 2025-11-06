@@ -39,7 +39,7 @@ export function CategorySelector({ selected, onChange }: CategorySelectorProps) 
             key={category.id}
             onClick={() => handleToggle(category.id)}
             className={cn(
-              "p-6 rounded-3xl transition-all duration-200 transform",
+              "p-4 rounded-3xl transition-all duration-200 transform",
               "hover:-translate-y-0.5 active:scale-95",
               "backdrop-blur-sm",
               selected.includes(category.id)
@@ -49,13 +49,13 @@ export function CategorySelector({ selected, onChange }: CategorySelectorProps) 
             data-testid={`badge-category-${category.id}`}
           >
             <div className={cn(
-              "text-5xl mb-3 transition-transform duration-200",
+              "text-4xl mb-2 transition-transform duration-200",
               selected.includes(category.id) && "scale-110"
             )}>
               {category.icon}
             </div>
             <div className={cn(
-              "text-xl font-bold tracking-tight",
+              "text-lg font-bold tracking-tight",
               selected.includes(category.id) ? "text-primary-foreground" : "text-foreground"
             )}>
               {category.label}
