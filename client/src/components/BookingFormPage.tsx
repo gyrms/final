@@ -64,7 +64,7 @@ const timeSlots = [
 
 export function BookingFormPage({ place, onBack, onComplete }: BookingFormPageProps) {
   const { toast } = useToast();
-  const [date, setDate] = useState<Date>();
+  const [date, setDate] = useState<Date>(new Date());
   const [time, setTime] = useState<string>("");
   const [guests, setGuests] = useState<string>("2");
   const [name, setName] = useState("");
@@ -234,7 +234,9 @@ export function BookingFormPage({ place, onBack, onComplete }: BookingFormPagePr
                           <Calendar
                             mode="single"
                             selected={date}
-                            onSelect={setDate}
+                            onSelect={(newDate) => {
+                              if (newDate) setDate(newDate);
+                            }}
                             defaultMonth={new Date()}
                             initialFocus
                           />
