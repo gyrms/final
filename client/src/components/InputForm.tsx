@@ -119,16 +119,14 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
       <main className="max-w-5xl mx-auto px-4 py-8">
         {step === 1 ? (
           <div className="space-y-8">
-            <div>
+            <StaminaSlider value={stamina} onChange={setStamina} />
+            
+            <div className="text-center">
               <h2 className="text-2xl font-bold mb-2 text-foreground">
-                기본 정보를 알려주세요
+                지금 기분은 어떤가요?
               </h2>
-              <p className="text-muted-foreground">
-                현재 당신의 상태를 선택해주세요
-              </p>
             </div>
 
-            <StaminaSlider value={stamina} onChange={setStamina} />
             <MoodSelector selected={mood} onChange={setMood} />
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
