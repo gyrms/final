@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
 const textSequence = [
-  { text: "NOL NOW", duration: 2000 },
-  { text: "놀라우?", duration: 2000 },
-  { text: "놀라운!", duration: 2000 },
+  { text: "NOL NOW", duration: 3000 },
+  { text: "놀라우?", duration: 3000 },
+  { text: "놀라운!", duration: 3000 },
 ];
 
 interface AnimatedLogoProps {
@@ -45,16 +45,18 @@ export function AnimatedLogo({ onClick, className, testId }: AnimatedLogoProps) 
   return (
     <button
       className={cn(
-        "flex items-center gap-2 hover-elevate active-elevate-2 px-2 py-1 rounded-md transition-all",
+        "flex items-center gap-3 hover-elevate active-elevate-2 px-2 py-1 rounded-md transition-all",
         className
       )}
       onClick={onClick}
       data-testid={testId}
     >
-      <div className="w-6 h-6 flex items-center justify-center bg-primary text-primary-foreground rounded font-bold text-sm">
-        N
+      <div className="w-7 h-7 flex items-center justify-center bg-white border-2 border-primary rounded-lg">
+        <span className="text-primary font-black text-lg" style={{ fontFamily: 'Arial Rounded MT Bold, system-ui, sans-serif' }}>
+          N
+        </span>
       </div>
-      <div className="relative overflow-hidden w-24 h-6">
+      <div className="relative overflow-hidden min-w-[100px] h-7 flex items-center">
         <span
           key={currentIndex}
           className={cn(
