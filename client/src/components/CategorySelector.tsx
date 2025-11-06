@@ -1,5 +1,4 @@
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 
 const categories = [
   { id: "all", label: "전체", icon: "🌐" },
@@ -31,24 +30,37 @@ export function CategorySelector({ selected, onChange }: CategorySelectorProps) 
 
   return (
     <div className="space-y-4" data-testid="category-selector">
-      <label className="text-3xl font-bold text-foreground block">
+      <label className="text-lg font-semibold text-foreground block">
         어떤 장소를 찾으시나요?
       </label>
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
         {categories.map((category) => (
-          <Badge
+          <button
             key={category.id}
-            variant={selected.includes(category.id) ? "default" : "outline"}
-            className={cn(
-              "px-4 py-2 text-sm cursor-pointer hover-elevate active-elevate-2",
-              selected.includes(category.id) && "bg-primary text-primary-foreground"
-            )}
             onClick={() => handleToggle(category.id)}
+            className={cn(
+              "p-6 rounded-3xl transition-all duration-200 transform",
+              "hover:-translate-y-0.5 active:scale-95",
+              "backdrop-blur-sm",
+              selected.includes(category.id)
+                ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25 scale-105"
+                : "bg-card/50 border border-border/50 hover:border-border hover:shadow-md"
+            )}
             data-testid={`badge-category-${category.id}`}
           >
-            <span className="mr-2">{category.icon}</span>
-            {category.label}
-          </Badge>
+            <div className={cn(
+              "text-5xl mb-3 transition-transform duration-200",
+              selected.includes(category.id) && "scale-110"
+            )}>
+              {category.icon}
+            </div>
+            <div className={cn(
+              "text-xl font-bold tracking-tight",
+              selected.includes(category.id) ? "text-primary-foreground" : "text-foreground"
+            )}>
+              {category.label}
+            </div>
+          </button>
         ))}
       </div>
     </div>
