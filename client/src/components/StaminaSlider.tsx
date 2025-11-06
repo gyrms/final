@@ -6,22 +6,28 @@ interface StaminaSliderProps {
 }
 
 export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
-  const getColor = () => {
-    if (value < 30) return "bg-destructive";
-    if (value < 70) return "bg-yellow-500";
-    return "bg-green-500";
+  const getGradient = () => {
+    if (value < 30) return "from-red-500 to-red-600";
+    if (value < 70) return "from-yellow-400 to-yellow-500";
+    return "from-green-400 to-green-500";
+  };
+
+  const getShadowColor = () => {
+    if (value < 30) return "shadow-red-500/30";
+    if (value < 70) return "shadow-yellow-500/30";
+    return "shadow-green-500/30";
   };
 
   const getBorderColor = () => {
-    if (value < 30) return "border-destructive";
-    if (value < 70) return "border-yellow-500";
-    return "border-green-500";
+    if (value < 30) return "border-red-500/20";
+    if (value < 70) return "border-yellow-500/20";
+    return "border-green-500/20";
   };
 
-  const getGlowColor = () => {
-    if (value < 30) return "shadow-destructive/20";
-    if (value < 70) return "shadow-yellow-500/20";
-    return "shadow-green-500/20";
+  const getTerminalColor = () => {
+    if (value < 30) return "bg-gradient-to-b from-red-400 to-red-600";
+    if (value < 70) return "bg-gradient-to-b from-yellow-400 to-yellow-600";
+    return "bg-gradient-to-b from-green-400 to-green-600";
   };
 
   return (
@@ -39,17 +45,41 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
           <div className="flex items-center gap-2">
             {/* Battery Body */}
             <div
-              className={`relative flex-1 h-24 rounded-lg border-4 ${getBorderColor()} transition-colors duration-300 overflow-hidden bg-card ${getGlowColor()} shadow-lg`}
+              className={`relative flex-1 h-24 rounded-xl border-2 ${getBorderColor()} transition-all duration-500 overflow-hidden bg-gradient-to-b from-muted/30 to-muted/50 backdrop-blur-sm ${getShadowColor()} shadow-xl`}
+              style={{
+                boxShadow: `
+                  inset 0 2px 4px rgba(0, 0, 0, 0.1),
+                  inset 0 -2px 4px rgba(255, 255, 255, 0.05),
+                  0 8px 32px ${value < 30 ? 'rgba(239, 68, 68, 0.3)' : value < 70 ? 'rgba(234, 179, 8, 0.3)' : 'rgba(34, 197, 94, 0.3)'}
+                `
+              }}
             >
-              {/* Battery Fill */}
+              {/* Battery Fill with Gradient */}
               <div
-                className={`absolute left-0 top-0 bottom-0 ${getColor()} transition-all duration-300`}
-                style={{ width: `${value}%` }}
-              />
+                className={`absolute left-0 top-0 bottom-0 bg-gradient-to-r ${getGradient()} transition-all duration-500 ease-out`}
+                style={{ 
+                  width: `${value}%`,
+                  boxShadow: 'inset 0 2px 8px rgba(255, 255, 255, 0.3), inset 0 -2px 8px rgba(0, 0, 0, 0.2)'
+                }}
+              >
+                {/* Glossy Overlay */}
+                <div 
+                  className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-black/10"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, transparent 50%, rgba(0,0,0,0.1) 100%)'
+                  }}
+                />
+              </div>
               
               {/* Percentage Display */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <span className="text-2xl font-bold text-foreground transition-colors duration-300">
+                <span 
+                  className="text-2xl font-bold transition-all duration-300"
+                  style={{
+                    textShadow: '0 2px 8px rgba(0, 0, 0, 0.3)',
+                    color: value > 40 ? 'white' : 'var(--foreground)'
+                  }}
+                >
                   {value}%
                 </span>
               </div>
@@ -70,7 +100,10 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
 
             {/* Battery Terminal */}
             <div
-              className={`w-4 h-12 rounded-r ${getColor()} transition-colors duration-300`}
+              className={`w-4 h-12 rounded-r-lg ${getTerminalColor()} transition-all duration-500 shadow-lg`}
+              style={{
+                boxShadow: 'inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.3)'
+              }}
             />
           </div>
         </div>
