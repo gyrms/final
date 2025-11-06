@@ -85,7 +85,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
               </div>
 
               {/* Invisible Slider Overlay */}
-              <div className="absolute inset-0 flex items-center px-4">
+              <div className="absolute inset-0 flex items-center px-4 z-20">
                 <Slider
                   value={[value]}
                   onValueChange={(vals) => onChange(vals[0])}
