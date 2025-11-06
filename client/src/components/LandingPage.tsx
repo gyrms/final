@@ -113,14 +113,11 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
           </div>
         </section>
 
-        <section className="py-16 px-4 bg-card">
+        <section className="py-12 px-4">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12 text-foreground">
-              어떻게 작동하나요?
-            </h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-3 bg-primary/10 rounded-full flex items-center justify-center">
                   <Heart className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-foreground">체력과 기분 입력</h3>
@@ -129,7 +126,7 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
                 </p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-3 bg-primary/10 rounded-full flex items-center justify-center">
                   <Sparkles className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-foreground">AI 맞춤 분석</h3>
@@ -138,7 +135,7 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
                 </p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 mx-auto mb-4 bg-primary/10 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-3 bg-primary/10 rounded-full flex items-center justify-center">
                   <Navigation className="w-8 h-8 text-primary" />
                 </div>
                 <h3 className="text-xl font-semibold mb-2 text-foreground">완벽한 장소 추천</h3>
