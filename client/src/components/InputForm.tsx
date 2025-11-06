@@ -123,7 +123,7 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
             <InterestTags selected={tags} onChange={setTags} />
             <CurrentSituation onRefresh={() => console.log('Refresh location')} />
 
-            <div className="flex justify-end pt-4">
+            <div className="flex justify-center pt-4">
               <Button
                 size="lg"
                 onClick={handleSubmit}
