@@ -135,28 +135,14 @@ export function RecommendationPage({ onBack }: RecommendationPageProps) {
     <div className="min-h-screen bg-background">
       <header className="border-b border-border sticky top-0 bg-background z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <Button
-              variant="ghost"
-              onClick={onBack}
-              data-testid="button-back-to-input"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              다시 검색
-            </Button>
-            <Tabs value={view} onValueChange={(v) => setView(v as "grid" | "map")}>
-              <TabsList>
-                <TabsTrigger value="grid" data-testid="tab-grid-view">
-                  <LayoutGrid className="w-4 h-4 mr-2" />
-                  카드뷰
-                </TabsTrigger>
-                <TabsTrigger value="map" data-testid="tab-map-view">
-                  <Map className="w-4 h-4 mr-2" />
-                  지도뷰
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
-          </div>
+          <Button
+            variant="ghost"
+            onClick={onBack}
+            data-testid="button-back-to-input"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            다시 검색
+          </Button>
         </div>
       </header>
 
@@ -168,6 +154,21 @@ export function RecommendationPage({ onBack }: RecommendationPageProps) {
           <p className="text-muted-foreground">
             당신의 상태에 맞는 완벽한 장소들입니다
           </p>
+        </div>
+
+        <div className="mb-6">
+          <Tabs value={view} onValueChange={(v) => setView(v as "grid" | "map")}>
+            <TabsList>
+              <TabsTrigger value="grid" data-testid="tab-grid-view">
+                <LayoutGrid className="w-4 h-4 mr-2" />
+                카드뷰
+              </TabsTrigger>
+              <TabsTrigger value="map" data-testid="tab-map-view">
+                <Map className="w-4 h-4 mr-2" />
+                지도뷰
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
         </div>
 
         {view === "grid" ? (
