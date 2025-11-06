@@ -56,7 +56,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
       <Header onHome={onBack} onStart={() => {}} onBookingCheck={onBookingCheck} />
       
       <div className="border-b border-border sticky top-[73px] bg-background z-10">
-        <div className="max-w-3xl mx-auto px-4 py-6">
+        <div className="max-w-5xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between mb-4">
             {step === 2 ? (
               <Button
@@ -116,7 +116,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
         </div>
       </div>
 
-      <main className="max-w-3xl mx-auto px-4 py-8">
+      <main className="max-w-5xl mx-auto px-4 py-8">
         {step === 1 ? (
           <div className="space-y-8">
             <div>
