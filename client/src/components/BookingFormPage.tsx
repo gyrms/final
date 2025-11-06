@@ -73,6 +73,35 @@ export function BookingFormPage({ place, onBack, onComplete }: BookingFormPagePr
   const [requests, setRequests] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // 현재 시간 기준으로 사용 가능한 시간대 필터링
+  const getAvailableTimeSlots = () => {
+    if (!date) return timeSlots;
+    
+    const today = new Date();
+    const isToday = date.toDateString() === today.toDateString();
+    
+    if (!isToday) {
+      return timeSlots;
+    }
+    
+    const currentHour = today.getHours();
+    const currentMinute = today.getMinutes();
+    
+    return timeSlots.filter((slot) => {
+      const [slotHour, slotMinute] = slot.split(":").map(Number);
+      
+      if (slotHour > currentHour) {
+        return true;
+      }
+      if (slotHour === currentHour && slotMinute > currentMinute) {
+        return true;
+      }
+      return false;
+    });
+  };
+
+  const availableTimeSlots = getAvailableTimeSlots();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -215,16 +244,26 @@ export function BookingFormPage({ place, onBack, onComplete }: BookingFormPagePr
 
                     <div className="space-y-2">
                       <Label htmlFor="time">예약 시간 *</Label>
-                      <Select value={time} onValueChange={setTime}>
+                      <Select 
+                        value={time} 
+                        onValueChange={setTime}
+                        disabled={!date}
+                      >
                         <SelectTrigger data-testid="select-time">
-                          <SelectValue placeholder="시간 선택" />
+                          <SelectValue placeholder={date ? "시간 선택" : "먼저 날짜를 선택하세요"} />
                         </SelectTrigger>
                         <SelectContent>
-                          {timeSlots.map((slot) => (
-                            <SelectItem key={slot} value={slot}>
-                              {slot}
-                            </SelectItem>
-                          ))}
+                          {availableTimeSlots.length > 0 ? (
+                            availableTimeSlots.map((slot) => (
+                              <SelectItem key={slot} value={slot}>
+                                {slot}
+                              </SelectItem>
+                            ))
+                          ) : (
+                            <div className="p-2 text-sm text-muted-foreground text-center">
+                              오늘은 예약 가능한 시간이 없습니다
+                            </div>
+                          )}
                         </SelectContent>
                       </Select>
                     </div>
