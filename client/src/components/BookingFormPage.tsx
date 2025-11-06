@@ -235,7 +235,7 @@ export function BookingFormPage({ place, onBack, onComplete }: BookingFormPagePr
                             mode="single"
                             selected={date}
                             onSelect={setDate}
-                            disabled={(date) => date < new Date()}
+                            defaultMonth={new Date()}
                             initialFocus
                           />
                         </PopoverContent>
