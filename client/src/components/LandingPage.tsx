@@ -102,7 +102,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
       />
 
       <main>
-        <section className="py-20 md:py-32 px-4">
+        <section className="py-10 md:py-16 px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               당신의 지금을 위한 순간
@@ -132,7 +132,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
           </div>
         </section>
 
-        <section className="py-12 px-4">
+        <section className="py-6 px-4">
           <div className="max-w-7xl mx-auto">
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
@@ -166,7 +166,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
           </div>
         </section>
 
-        <section className="py-16 px-4">
+        <section className="py-8 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-3xl font-bold text-foreground">
@@ -259,7 +259,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
           </div>
         </section>
 
-        <section className="py-16 px-4 bg-card">
+        <section className="py-8 px-4 bg-card">
           <div className="max-w-4xl mx-auto text-center">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
               <div>
@@ -283,7 +283,7 @@ export function LandingPage({ onStart, onBookingCheck, onBookingStart, onAdmin }
         </section>
 
         {/* NOL 광고 */}
-        <section className="py-12 px-4">
+        <section className="py-6 px-4">
           <div className="max-w-5xl mx-auto">
             <Card className="overflow-hidden bg-gradient-to-r from-blue-600 to-cyan-500 border-0">
               <div className="flex flex-col md:flex-row items-center justify-between p-8 md:p-12">
