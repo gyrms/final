@@ -157,31 +157,6 @@ export function BookingPage({ onBack, onStart }: BookingPageProps) {
                       alt={booking.placeName}
                       className="w-full h-full object-cover rounded-md"
                     />
-                    <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full p-2">
-                      {booking.isIndoor ? (
-                        <Home className="w-4 h-4 text-foreground" />
-                      ) : (
-                        <Sun className="w-4 h-4 text-foreground" />
-                      )}
-                    </div>
-                    <Badge
-                      className="absolute top-3 right-3 bg-primary text-primary-foreground"
-                    >
-                      {booking.placeCategory}
-                    </Badge>
-                    {booking.keywords && booking.keywords.length > 0 && (
-                      <div className="absolute bottom-3 right-3 flex flex-wrap gap-1 justify-end max-w-[70%]">
-                        {booking.keywords.slice(0, 2).map((keyword, index) => (
-                          <Badge
-                            key={index}
-                            variant="secondary"
-                            className="text-xs bg-white/90 dark:bg-black/90 backdrop-blur-sm text-foreground"
-                          >
-                            {keyword}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
                   </div>
 
                   <div className="flex-1 space-y-4">
@@ -274,6 +249,28 @@ export function BookingPage({ onBack, onStart }: BookingPageProps) {
             ))}
           </div>
         )}
+
+        {/* 하단 버튼들 */}
+        <div className="mt-12 flex flex-col sm:flex-row gap-4 justify-center pb-8">
+          <Button
+            size="lg"
+            variant="outline"
+            onClick={onBack}
+            className="flex-1 sm:flex-initial sm:min-w-[200px]"
+            data-testid="button-home"
+          >
+            <Home className="w-4 h-4 mr-2" />
+            홈
+          </Button>
+          <Button
+            size="lg"
+            onClick={onStart}
+            className="flex-1 sm:flex-initial sm:min-w-[200px]"
+            data-testid="button-new-search"
+          >
+            새로 검색하기
+          </Button>
+        </div>
       </main>
 
       <Dialog open={!!cancelBooking} onOpenChange={() => setCancelBooking(null)}>
