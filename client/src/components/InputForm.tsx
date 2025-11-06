@@ -159,11 +159,11 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
           <div className="space-y-8">
             <div>
               <h2 className="text-2xl font-bold mb-2 text-foreground">
-                선택 설정
-              </h2>
-              <p className="text-muted-foreground">
                 여행은 멀리 가는 게 아니라,<br />
                 지금 이 순간을 좋아하는 일에서 시작됩니다.
+              </h2>
+              <p className="text-muted-foreground">
+                선호하는 카테고리와 관심사를 선택해주세요
               </p>
             </div>
 
