@@ -82,7 +82,7 @@ export function MapView({ places, onBook, onSimilar }: MapViewProps) {
 
       {/* 하단 카드 (선택된 장소) */}
       {selectedPlace && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 w-full max-w-2xl px-4 z-50 animate-in slide-in-from-bottom-4 duration-300">
+        <div className="mt-6 animate-in fade-in-50 slide-in-from-bottom-4 duration-300">
           <Card className="p-4 shadow-lg border-2 border-primary/20">
             <div className="flex gap-4">
               {/* 이미지 */}
