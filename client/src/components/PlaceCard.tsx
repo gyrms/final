@@ -35,13 +35,11 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
           alt={place.name}
           className="w-full h-full object-cover"
         />
-        {/* 실내/실외 아이콘 - 좌상단 */}
-        <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full p-2">
-          {place.isIndoor ? (
-            <Home className="w-4 h-4 text-foreground" />
-          ) : (
-            <Sun className="w-4 h-4 text-foreground" />
-          )}
+        {/* 실내/실외 텍스트 - 좌상단 */}
+        <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full px-3 py-1.5">
+          <span className="text-xs font-medium text-foreground">
+            {place.isIndoor ? "실내" : "실외"}
+          </span>
         </div>
         {/* 카테고리 라벨 - 우상단 */}
         <Badge
@@ -50,9 +48,21 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
         >
           {place.category}
         </Badge>
-        {/* 키워드 - 우하단 */}
+        {/* 실내/실외 배지 - 우하단 */}
+        <div className="absolute bottom-3 right-3">
+          <Badge
+            className={`text-xs font-medium ${
+              place.isIndoor 
+                ? "bg-blue-500 text-white" 
+                : "bg-green-500 text-white"
+            } rounded-full px-3 py-1.5`}
+          >
+            {place.isIndoor ? "실내" : "실외"}
+          </Badge>
+        </div>
+        {/* 키워드 - 우하단 (실내/실외 배지 왼쪽) */}
         {place.keywords && place.keywords.length > 0 && (
-          <div className="absolute bottom-3 right-3 flex flex-wrap gap-1 justify-end max-w-[70%]">
+          <div className="absolute bottom-3 left-3 flex flex-wrap gap-1 max-w-[60%]">
             {place.keywords.slice(0, 3).map((keyword, index) => (
               <Badge
                 key={index}
