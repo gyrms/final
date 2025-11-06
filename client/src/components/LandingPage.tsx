@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { MapPin, Sparkles, Navigation, Heart, Menu, Home, PlayCircle, Calendar } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { MapPin, Sparkles, Navigation, Heart, Menu, Home, PlayCircle, Calendar, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { Moon, Sun } from "lucide-react";
+import useEmblaCarousel from 'embla-carousel-react';
 import {
   Sheet,
   SheetContent,
@@ -12,15 +14,64 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
+import coffeeImg from '@assets/generated_images/Modern_coffee_shop_interior_fe3a3e26.png';
+import sportsImg from '@assets/generated_images/Indoor_leisure_sports_center_0302f49b.png';
+import tourismImg from '@assets/generated_images/Korean_tourism_landmark_c83f4d59.png';
+
 interface LandingPageProps {
   onStart: () => void;
   onBookingCheck: () => void;
   onAdmin: () => void;
 }
 
+const nearbyPlaces = [
+  {
+    id: 1,
+    name: "모던 커피 라운지",
+    category: "카페",
+    distance: 0.3,
+    rating: 4.8,
+    reviewCount: 234,
+    address: "서울시 강남구 테헤란로 123",
+    image: coffeeImg,
+    isIndoor: true,
+  },
+  {
+    id: 2,
+    name: "서울 스포츠 클럽",
+    category: "레저",
+    distance: 0.5,
+    rating: 4.7,
+    reviewCount: 189,
+    address: "서울시 강남구 삼성로 456",
+    image: sportsImg,
+    isIndoor: true,
+  },
+  {
+    id: 3,
+    name: "전통 궁궐 정원",
+    category: "관광지",
+    distance: 0.8,
+    rating: 4.9,
+    reviewCount: 567,
+    address: "서울시 종로구 사직로 789",
+    image: tourismImg,
+    isIndoor: false,
+  },
+];
+
 export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPageProps) {
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
 
   const handleMenuItemClick = (action: () => void) => {
     setIsMenuOpen(false);
@@ -148,35 +199,94 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
         </section>
 
         <section className="py-16 px-4">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-center mb-12 text-foreground">
-              주요 기능
-            </h2>
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3 text-foreground">📍 GPS 자동 위치</h3>
-                <p className="text-muted-foreground">
-                  현재 위치 기반으로 주변의 완벽한 장소를 찾아드립니다
-                </p>
-              </Card>
-              <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3 text-foreground">🌤️ 실시간 날씨</h3>
-                <p className="text-muted-foreground">
-                  날씨에 맞는 실내외 장소를 자동으로 추천합니다
-                </p>
-              </Card>
-              <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3 text-foreground">🤖 AI 분석</h3>
-                <p className="text-muted-foreground">
-                  체력, 기분, 선호도를 종합하여 최적의 장소를 선별합니다
-                </p>
-              </Card>
-              <Card className="p-6">
-                <h3 className="text-xl font-semibold mb-3 text-foreground">✨ 유사 장소 추천</h3>
-                <p className="text-muted-foreground">
-                  마음에 드는 장소와 비슷한 다른 곳도 함께 제안합니다
-                </p>
-              </Card>
+          <div className="max-w-5xl mx-auto">
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-3xl font-bold text-foreground">
+                가까운 추천 장소
+              </h2>
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={scrollPrev}
+                  data-testid="button-carousel-prev"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={scrollNext}
+                  data-testid="button-carousel-next"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+
+            <div className="overflow-hidden" ref={emblaRef}>
+              <div className="flex gap-4">
+                {nearbyPlaces.map((place) => (
+                  <div key={place.id} className="flex-[0_0_100%] min-w-0">
+                    <Card className="overflow-hidden hover-elevate transition-all">
+                      <div className="flex flex-col md:flex-row">
+                        <div className="relative w-full md:w-1/2 h-80 md:h-auto">
+                          <img
+                            src={place.image}
+                            alt={place.name}
+                            className="w-full h-full object-cover"
+                          />
+                          <Badge className="absolute top-4 right-4 bg-primary text-primary-foreground">
+                            {place.category}
+                          </Badge>
+                          <div className="absolute top-4 left-4 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full px-3 py-1 flex items-center gap-1">
+                            <MapPin className="w-4 h-4 text-primary" />
+                            <span className="text-sm font-medium text-foreground">{place.distance}km</span>
+                          </div>
+                        </div>
+                        
+                        <div className="flex-1 p-8 flex flex-col justify-between">
+                          <div>
+                            <h3 className="text-3xl font-bold text-foreground mb-3">
+                              {place.name}
+                            </h3>
+                            <p className="text-muted-foreground mb-4 flex items-center gap-2">
+                              <MapPin className="w-4 h-4" />
+                              {place.address}
+                            </p>
+                            
+                            <div className="flex items-center gap-4 mb-6">
+                              <div className="flex items-center gap-1">
+                                <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                                <span className="text-lg font-semibold text-foreground">{place.rating}</span>
+                                <span className="text-muted-foreground">({place.reviewCount})</span>
+                              </div>
+                              <Badge variant="secondary">
+                                {place.isIndoor ? "실내" : "실외"}
+                              </Badge>
+                            </div>
+                            
+                            <p className="text-muted-foreground leading-relaxed">
+                              현재 위치에서 가장 가까운 {place.category}입니다. 
+                              걸어서 약 {Math.round(place.distance * 12)}분 거리에 위치해 있습니다.
+                            </p>
+                          </div>
+                          
+                          <div className="mt-6">
+                            <Button 
+                              size="lg" 
+                              className="w-full md:w-auto"
+                              onClick={onStart}
+                            >
+                              지금 추천받기
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
