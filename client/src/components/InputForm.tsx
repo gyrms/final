@@ -102,7 +102,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
                 <span className={`text-sm font-medium ${
                   step === 2 ? 'text-foreground' : 'text-muted-foreground'
                 }`}>
-                  세부 설정
+                  선택 설정
                 </span>
               </div>
             </div>
@@ -159,7 +159,7 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
           <div className="space-y-8">
             <div>
               <h2 className="text-2xl font-bold mb-2 text-foreground">
-                세부 설정
+                선택 설정
               </h2>
               <p className="text-muted-foreground">
                 선호하는 카테고리와 관심사를 선택해주세요
