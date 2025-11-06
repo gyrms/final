@@ -38,7 +38,7 @@ function App() {
     setCurrentScreen("loading");
     setTimeout(() => {
       setCurrentScreen("results");
-    }, 2000);
+    }, 10500); // 5단계 x 2초 + 여유 시간 = 10.5초
   };
 
   const handleBackToLanding = () => {
