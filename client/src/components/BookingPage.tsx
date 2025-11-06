@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Header } from "./Header";
 import { ArrowLeft, Calendar, Clock, Users, MapPin, CreditCard, Home, Sun, CheckCircle } from "lucide-react";
 import {
   Dialog,
@@ -82,9 +83,10 @@ const mockBookings: Booking[] = [
 
 interface BookingPageProps {
   onBack: () => void;
+  onStart?: () => void;
 }
 
-export function BookingPage({ onBack }: BookingPageProps) {
+export function BookingPage({ onBack, onStart }: BookingPageProps) {
   const [bookings] = useState<Booking[]>(mockBookings);
   const [cancelBooking, setCancelBooking] = useState<Booking | null>(null);
 
@@ -119,18 +121,7 @@ export function BookingPage({ onBack }: BookingPageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <Button
-            variant="ghost"
-            onClick={onBack}
-            data-testid="button-back-to-home"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            홈으로
-          </Button>
-        </div>
-      </header>
+      <Header onHome={onBack} onStart={onStart} onBookingCheck={() => {}} />
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">

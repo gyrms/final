@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { PlaceCard, type Place } from "./PlaceCard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Header } from "./Header";
 import { LayoutGrid, Map, ArrowLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -131,9 +132,11 @@ const mockPlaces: Place[] = [
 
 interface RecommendationPageProps {
   onBack: () => void;
+  onHome?: () => void;
+  onBookingCheck?: () => void;
 }
 
-export function RecommendationPage({ onBack }: RecommendationPageProps) {
+export function RecommendationPage({ onBack, onHome, onBookingCheck }: RecommendationPageProps) {
   const [view, setView] = useState<"grid" | "map">("grid");
   const [places] = useState<Place[]>(mockPlaces);
   const [bookingPlace, setBookingPlace] = useState<Place | null>(null);
@@ -141,18 +144,7 @@ export function RecommendationPage({ onBack }: RecommendationPageProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border sticky top-0 bg-background z-10">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <Button
-            variant="ghost"
-            onClick={onBack}
-            data-testid="button-back-to-input"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            다시 검색
-          </Button>
-        </div>
-      </header>
+      <Header onHome={onHome} onStart={onBack} onBookingCheck={onBookingCheck} />
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">

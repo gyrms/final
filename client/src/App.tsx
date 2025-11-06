@@ -66,14 +66,25 @@ function App() {
         />
       )}
       {currentScreen === "input" && (
-        <InputForm onSubmit={handleFormSubmit} onBack={handleBackToLanding} />
+        <InputForm 
+          onSubmit={handleFormSubmit} 
+          onBack={handleBackToLanding}
+          onBookingCheck={handleBookingCheck}
+        />
       )}
       {currentScreen === "loading" && <LoadingScreen />}
       {currentScreen === "results" && (
-        <RecommendationPage onBack={handleBackToInput} />
+        <RecommendationPage 
+          onBack={handleBackToInput}
+          onHome={handleBackToLanding}
+          onBookingCheck={handleBookingCheck}
+        />
       )}
       {currentScreen === "booking" && (
-        <BookingPage onBack={handleBackToLanding} />
+        <BookingPage 
+          onBack={handleBackToLanding}
+          onStart={handleStart}
+        />
       )}
       <Toaster />
     </ThemeProvider>

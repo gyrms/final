@@ -6,11 +6,13 @@ import { MoodSelector } from "./MoodSelector";
 import { CategorySelector } from "./CategorySelector";
 import { InterestTags } from "./InterestTags";
 import { CurrentSituation } from "./CurrentSituation";
+import { Header } from "./Header";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
 interface InputFormProps {
   onSubmit: (data: FormData) => void;
   onBack: () => void;
+  onBookingCheck?: () => void;
 }
 
 export interface FormData {
@@ -20,7 +22,7 @@ export interface FormData {
   tags: string[];
 }
 
-export function InputForm({ onSubmit, onBack }: InputFormProps) {
+export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) {
   const [step, setStep] = useState(1);
   const [stamina, setStamina] = useState(50);
   const [mood, setMood] = useState<string | null>(null);
@@ -51,7 +53,9 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border sticky top-0 bg-background z-10">
+      <Header onHome={onBack} onStart={() => {}} onBookingCheck={onBookingCheck} />
+      
+      <div className="border-b border-border sticky top-[73px] bg-background z-10">
         <div className="max-w-3xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-4">
             <Button
@@ -68,7 +72,7 @@ export function InputForm({ onSubmit, onBack }: InputFormProps) {
           </div>
           <Progress value={(step / 2) * 100} className="h-2" />
         </div>
-      </header>
+      </div>
 
       <main className="max-w-3xl mx-auto px-4 py-8">
         {step === 1 ? (
