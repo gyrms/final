@@ -1,5 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import { useMemo } from "react";
 
 // 카테고리별 해시태그 매핑
 const categoryTagsMap: Record<string, string[]> = {
@@ -111,8 +112,8 @@ export function InterestTags({
     return labels.join(", ");
   };
 
-  // 선택된 카테고리에 따라 표시할 태그 결정
-  const getVisibleTags = (): string[] => {
+  // 선택된 카테고리에 따라 표시할 태그 결정 (카테고리가 바뀔 때만 다시 계산)
+  const visibleTags = useMemo(() => {
     // "전체" 선택 시 랜덤 5개 태그만 표시
     if (selectedCategories.includes("all")) {
       const allTags = Object.values(categoryTagsMap).flat();
@@ -133,9 +134,7 @@ export function InterestTags({
 
     // 중복 제거
     return Array.from(new Set(tags));
-  };
-
-  const visibleTags = getVisibleTags();
+  }, [selectedCategories]);
 
   // 선택된 카테고리가 없거나 태그가 없으면 표시하지 않음
   if (!selectedCategories || selectedCategories.length === 0 || visibleTags.length === 0) {
