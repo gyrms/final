@@ -18,12 +18,6 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
     return "border-green-500";
   };
 
-  const getTextColor = () => {
-    if (value < 30) return "text-destructive";
-    if (value < 70) return "text-yellow-500";
-    return "text-green-500";
-  };
-
   const getGlowColor = () => {
     if (value < 30) return "shadow-destructive/20";
     if (value < 70) return "shadow-yellow-500/20";
@@ -40,12 +34,12 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
 
       {/* Battery-shaped slider */}
       <div className="flex flex-col items-center gap-6 px-4">
-        <div className="relative w-full max-w-md">
+        <div className="relative w-full">
           {/* Battery Container */}
           <div className="flex items-center gap-2">
             {/* Battery Body */}
             <div
-              className={`relative flex-1 h-32 rounded-lg border-4 ${getBorderColor()} transition-colors duration-300 overflow-hidden bg-card ${getGlowColor()} shadow-lg`}
+              className={`relative flex-1 h-40 rounded-lg border-4 ${getBorderColor()} transition-colors duration-300 overflow-hidden bg-card ${getGlowColor()} shadow-lg`}
             >
               {/* Battery Fill */}
               <div
@@ -55,7 +49,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
               
               {/* Percentage Display */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
-                <span className={`text-4xl font-bold ${getTextColor()} transition-colors duration-300 mix-blend-difference`}>
+                <span className="text-5xl font-bold text-foreground transition-colors duration-300">
                   {value}%
                 </span>
               </div>
@@ -76,13 +70,13 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
 
             {/* Battery Terminal */}
             <div
-              className={`w-3 h-16 rounded-r ${getColor()} transition-colors duration-300`}
+              className={`w-4 h-20 rounded-r ${getColor()} transition-colors duration-300`}
             />
           </div>
         </div>
 
         {/* Labels */}
-        <div className="flex justify-between w-full max-w-md text-sm text-muted-foreground px-2">
+        <div className="flex justify-between w-full text-sm text-muted-foreground px-2">
           <span>휴식 필요</span>
           <span>보통</span>
           <span>활력 넘침</span>
