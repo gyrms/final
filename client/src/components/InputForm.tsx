@@ -56,21 +56,63 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
       <Header onHome={onBack} onStart={() => {}} onBookingCheck={onBookingCheck} />
       
       <div className="border-b border-border sticky top-[73px] bg-background z-10">
-        <div className="max-w-3xl mx-auto px-4 py-4">
+        <div className="max-w-3xl mx-auto px-4 py-6">
           <div className="flex items-center justify-between mb-4">
-            <Button
-              variant="ghost"
-              onClick={() => step === 1 ? onBack() : setStep(1)}
-              data-testid="button-back"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              {step === 1 ? "처음으로" : "이전"}
-            </Button>
-            <div className="text-sm text-muted-foreground">
-              {step}/2 단계
+            {step === 2 ? (
+              <Button
+                variant="ghost"
+                onClick={() => setStep(1)}
+                data-testid="button-back"
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                이전
+              </Button>
+            ) : (
+              <div />
+            )}
+            
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all ${
+                  step === 1 
+                    ? 'border-primary bg-primary text-primary-foreground' 
+                    : 'border-primary bg-background text-primary'
+                }`}>
+                  <span className="text-sm font-semibold">1</span>
+                </div>
+                <span className={`text-sm font-medium ${
+                  step === 1 ? 'text-foreground' : 'text-muted-foreground'
+                }`}>
+                  기본 정보
+                </span>
+              </div>
+              
+              <div className={`h-0.5 w-12 ${
+                step === 2 ? 'bg-primary' : 'bg-border'
+              }`} />
+              
+              <div className="flex items-center gap-2">
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full border-2 transition-all ${
+                  step === 2 
+                    ? 'border-primary bg-primary text-primary-foreground' 
+                    : 'border-border bg-background text-muted-foreground'
+                }`}>
+                  <span className="text-sm font-semibold">2</span>
+                </div>
+                <span className={`text-sm font-medium ${
+                  step === 2 ? 'text-foreground' : 'text-muted-foreground'
+                }`}>
+                  세부 설정
+                </span>
+              </div>
             </div>
+            
+            {step === 2 ? (
+              <div />
+            ) : (
+              <div className="w-[72px]" />
+            )}
           </div>
-          <Progress value={(step / 2) * 100} className="h-2" />
         </div>
       </div>
 
