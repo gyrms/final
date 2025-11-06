@@ -52,6 +52,7 @@ interface BookingFormPageProps {
   place: PlaceInfo;
   onBack: () => void;
   onComplete: () => void;
+  fromResults?: boolean;
 }
 
 const timeSlots = [

@@ -14,6 +14,7 @@ type Screen = "splash" | "landing" | "input" | "loading" | "results" | "booking"
 function App() {
   const [currentScreen, setCurrentScreen] = useState<Screen>("splash");
   const [selectedPlace, setSelectedPlace] = useState<PlaceInfo | null>(null);
+  const [previousScreen, setPreviousScreen] = useState<Screen | null>(null);
 
   useEffect(() => {
     const visited = sessionStorage.getItem("visited");
@@ -53,11 +54,20 @@ function App() {
 
   const handleBookingStart = (place: PlaceInfo) => {
     setSelectedPlace(place);
+    setPreviousScreen(currentScreen);
     setCurrentScreen("booking-form");
   };
 
   const handleBookingComplete = () => {
     setCurrentScreen("booking");
+  };
+
+  const handleBackFromBookingForm = () => {
+    if (previousScreen === "results") {
+      setCurrentScreen("results");
+    } else {
+      setCurrentScreen("landing");
+    }
   };
 
   const handleAdmin = () => {
@@ -102,7 +112,7 @@ function App() {
       {currentScreen === "booking-form" && selectedPlace && (
         <BookingFormPage
           place={selectedPlace}
-          onBack={handleBackToLanding}
+          onBack={handleBackFromBookingForm}
           onComplete={handleBookingComplete}
         />
       )}
