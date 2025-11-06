@@ -82,10 +82,14 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
     <div className="min-h-screen bg-background">
       <header className="border-b border-border">
         <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
+          <button 
+            className="flex items-center gap-2 hover-elevate active-elevate-2 px-2 py-1 rounded-md transition-all"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            data-testid="button-logo-home"
+          >
             <MapPin className="w-6 h-6 text-primary" />
             <span className="text-xl font-bold text-foreground">now trip</span>
-          </div>
+          </button>
           <div className="flex items-center gap-2">
             <Button
               variant="ghost"
@@ -354,10 +358,14 @@ export function LandingPage({ onStart, onBookingCheck, onAdmin }: LandingPagePro
       <footer className="border-t border-border py-12 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-2">
+            <button 
+              className="flex items-center gap-2 hover-elevate active-elevate-2 px-2 py-1 rounded-md transition-all"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              data-testid="button-logo-home-footer"
+            >
               <MapPin className="w-5 h-5 text-primary" />
               <span className="font-semibold text-foreground">now trip</span>
-            </div>
+            </button>
             <div className="flex gap-6 text-sm text-muted-foreground">
               <button className="hover-elevate active-elevate-2">개인정보처리방침</button>
               <button className="hover-elevate active-elevate-2">이용약관</button>
