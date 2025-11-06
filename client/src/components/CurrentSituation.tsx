@@ -54,8 +54,8 @@ export function CurrentSituation({
 
   return (
     <>
-      <Card className="p-6" data-testid="current-situation">
-        <div className="space-y-4">
+      <Card className="p-3 bg-sky-50 dark:bg-sky-950/20" data-testid="current-situation">
+        <div className="space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <MapPin className="w-5 h-5 text-primary" />
