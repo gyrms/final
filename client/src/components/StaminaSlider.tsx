@@ -49,18 +49,18 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
             >
               {/* Battery Fill */}
               <div
-                className={`absolute left-0 top-0 bottom-0 ${getColor()} transition-all duration-300 opacity-20`}
+                className={`absolute left-0 top-0 bottom-0 ${getColor()} transition-all duration-300`}
                 style={{ width: `${value}%` }}
               />
               
               {/* Percentage Display */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className={`text-4xl font-bold ${getTextColor()} transition-colors duration-300`}>
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
+                <span className={`text-4xl font-bold ${getTextColor()} transition-colors duration-300 mix-blend-difference`}>
                   {value}%
                 </span>
               </div>
 
-              {/* Slider Overlay */}
+              {/* Invisible Slider Overlay */}
               <div className="absolute inset-0 flex items-center px-4">
                 <Slider
                   value={[value]}
@@ -68,7 +68,7 @@ export function StaminaSlider({ value, onChange }: StaminaSliderProps) {
                   min={10}
                   max={100}
                   step={5}
-                  className="w-full [&_[role=slider]]:h-24 [&_[role=slider]]:w-3 [&_[role=slider]]:rounded-sm [&_[role=slider]]:cursor-grab [&_[role=slider]]:active:cursor-grabbing"
+                  className="w-full [&_[role=slider]]:opacity-0 [&_.relative.h-2]:opacity-0"
                   data-testid="slider-stamina"
                 />
               </div>
