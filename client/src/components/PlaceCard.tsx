@@ -35,34 +35,35 @@ export function PlaceCard({ place, onBook, onSimilar }: PlaceCardProps) {
           alt={place.name}
           className="w-full h-full object-cover"
         />
-        {/* 실내/실외 텍스트 - 좌상단 */}
-        <div className="absolute top-3 left-3 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full px-3 py-1.5">
-          <span className="text-xs font-medium text-foreground">
-            {place.isIndoor ? "실내" : "실외"}
+        {/* 카테고리 라벨 - 좌상단 */}
+        <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-sm rounded-md px-3 py-1.5">
+          <span className="text-xs font-medium text-white">
+            {place.category}
           </span>
         </div>
-        {/* 카테고리 라벨 - 우상단 */}
-        <Badge
-          className="absolute top-3 right-3 bg-primary text-primary-foreground"
-          data-testid={`badge-category-${place.id}`}
-        >
-          {place.category}
-        </Badge>
-        {/* 실내/실외 배지 - 우하단 */}
-        <div className="absolute bottom-3 right-3">
+        
+        {/* 실내/실외 아이콘 - 우상단 */}
+        <div className="absolute top-3 right-3">
+          {place.isIndoor ? (
+            <Home className="w-5 h-5 text-white drop-shadow-lg" />
+          ) : (
+            <Sun className="w-5 h-5 text-white drop-shadow-lg" />
+          )}
+        </div>
+        
+        {/* 거리 - 좌하단 */}
+        <div className="absolute bottom-3 left-3">
           <Badge
-            className={`text-xs font-medium ${
-              place.isIndoor 
-                ? "bg-blue-500 text-white" 
-                : "bg-green-500 text-white"
-            } rounded-full px-3 py-1.5`}
+            variant="secondary"
+            className="text-xs bg-white/90 dark:bg-black/90 backdrop-blur-sm text-foreground"
           >
-            {place.isIndoor ? "실내" : "실외"}
+            {place.distance}km
           </Badge>
         </div>
-        {/* 키워드 - 우하단 (실내/실외 배지 왼쪽) */}
+        
+        {/* 키워드 태그 - 우하단 */}
         {place.keywords && place.keywords.length > 0 && (
-          <div className="absolute bottom-3 left-3 flex flex-wrap gap-1 max-w-[60%]">
+          <div className="absolute bottom-3 right-3 flex flex-wrap gap-1 justify-end max-w-[60%]">
             {place.keywords.slice(0, 3).map((keyword, index) => (
               <Badge
                 key={index}
