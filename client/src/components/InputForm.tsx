@@ -167,9 +167,9 @@ export function InputForm({ onSubmit, onBack, onBookingCheck }: InputFormProps) 
               </p>
             </div>
 
+            <CurrentSituation />
             <CategorySelector selected={categories} onChange={setCategories} />
             <InterestTags selected={tags} onChange={setTags} />
-            <CurrentSituation onRefresh={() => console.log('Refresh location')} />
 
             <div className="flex justify-center pt-4">
               <Button
